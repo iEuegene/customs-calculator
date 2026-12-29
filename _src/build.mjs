@@ -5,7 +5,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')+'/';
 const SITE='https://rozmytnennya.com.ua/',DATE='2026-12-30';
 const v=f=>'/'+f+'?v='+crypto.createHash('md5').update(fs.readFileSync(root+f)).digest('hex').slice(0,8);
 const tools=pages.filter(p=>p.group);
-const GROUPS=['Купівля й оформлення','Паливо і поїздки','Шини та одиниці'];
+const GROUPS=['Купівля й оформлення','Паливо і поїздки','Шини, акумулятор, одиниці'];
 const href=p=>p.slug?'/'+p.slug:'/';
 const list=cur=>`<div class="groups">${GROUPS.map(g=>`<div><h3>${g}</h3><ul>${tools.filter(p=>p.group===g).map(p=>`<li><a href="${href(p)}"${p===cur?' aria-current="page"':''}>${icon(p.icon)}<span><b>${p.name}</b><small>${p.short}</small></span></a></li>`).join('')}</ul></div>`).join('')}</div>`;
 const nav=['rozmytnennia-avto','palyvo','vidstan-mizh-mistamy','kamery-shvydkosti','shynnyi-kalkuliator'].map(s=>pages.find(p=>p.slug===s));
