@@ -2,7 +2,13 @@
 import fs from 'fs';import path from 'path';import crypto from 'crypto';import {fileURLToPath} from 'url';
 import {icon} from './lib.mjs';import {pages} from './pages.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')+'/';
-const SITE='https://rozmytnennya.com.ua/',DATE='2026-12-30';
+const SITE='https://rozmytnennya.com.ua/';
+// lastmod міняється лише тоді, коли змінився зміст самої сторінки, а не меню чи версія стилів.
+const TODAY=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Kyiv'}).format(new Date());
+const lmFile=root+'_src/lastmod.json',lm=fs.existsSync(lmFile)?JSON.parse(fs.readFileSync(lmFile)):{};
+for(const p of pages){if(p.noindex)continue;const k=p.slug||'index',h=crypto.createHash('md5').update([p.title,p.desc,p.h1,p.lead,p.form,p.body,p.under,p.text].join('|')).digest('hex').slice(0,10);if(!lm[k]||lm[k].h!==h)lm[k]={h,d:TODAY}}
+fs.writeFileSync(lmFile,JSON.stringify(lm,null,1)+'\n');
+const mod=p=>lm[p.slug||'index'].d,DATE=Object.values(lm).map(x=>x.d).sort().pop();
 const v=f=>'/'+f+'?v='+crypto.createHash('md5').update(fs.readFileSync(root+f)).digest('hex').slice(0,8);
 const tools=pages.filter(p=>p.group);
 const GROUPS=['Купівля й оформлення','Паливо і поїздки','Шини, акумулятор, одиниці'];
@@ -47,14 +53,14 @@ ${p.body||''}
 </div>
 ${p.home?'':`<section class="all" style="${p.noindex?'margin-top:20px':''}"><div class="wrap"><h2>Усі інструменти для водія</h2>${list(p)}</div></section>`}
 </main>
-<footer><div class="wrap"><span>© 2026 Розмитнення.calc</span><a href="/pro-sait">Про сайт і джерела даних</a><a href="/terms">Умови використання</a><a href="/privacy">Політика конфіденційності</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Розмитнення.calc</span><a href="/pro-sait">Про сайт і джерела даних</a><a href="/terms">Умови використання</a><a href="/privacy">Політика конфіденційності</a><a href="mailto:info@rozmytnennya.com.ua">info@rozmytnennya.com.ua</a></div></footer>
 ${mini?`<a class="mini${p.sign==='go'?' go':''}" href="#result"><span></span><b></b></a>`:''}
 <script src="${v('assets/app.js')}"></script>${(p.js||[]).map(j=>`<script src="${j.includes('leaflet')?'/'+j:v(j)}"></script>`).join('')}
 </body>
 </html>
 `;}
 for(const p of pages){const h=html(p);if(/[—«»]/.test(h))throw new Error('Заборонений символ: '+p.slug+' '+h.match(/.{30}[—«»].{30}/)?.[0]);fs.writeFileSync(root+(p.file||p.slug||'index')+'.html',h)}
-fs.writeFileSync(root+'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.filter(p=>!p.noindex&&!p.nomap).map(p=>`  <url><loc>${SITE+p.slug}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')+'\n</urlset>\n');
+fs.writeFileSync(root+'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.filter(p=>!p.noindex&&!p.nomap).map(p=>`  <url><loc>${SITE+p.slug}</loc><lastmod>${mod(p)}</lastmod></url>`).join('\n')+'\n</urlset>\n');
 // llms.txt за специфікацією v2.1: https://llmstxt.org/
 const item=p=>`- [${p.name||p.h1}](${SITE+p.slug}): ${p.desc}`;
 const llms=`# Розмитнення.calc

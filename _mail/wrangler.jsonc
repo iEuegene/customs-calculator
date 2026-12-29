@@ -1,0 +1,11 @@
+{
+  "name": "rozmytnennya-mail",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "observability": { "enabled": true },
+  "vars": { "INFO": "info@rozmytnennya.com.ua" },
+  // OWNER (куди приходять листи) і BREVO_KEY задаються як секрети: wrangler secret put
+  "send_email": [{ "name": "EMAIL" }],
+  "kv_namespaces": [{ "binding": "THREADS", "id": "ВСТАВИТИ_ID_ПІСЛЯ_СТВОРЕННЯ" }]
+}
