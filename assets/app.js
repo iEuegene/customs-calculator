@@ -9,7 +9,7 @@
   function getJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 
   // Курс НБУ: усі валюти, грн за одиницю
-  var FALL={EUR:51.06,USD:44.81,PLN:12.2,HUF:0.133,CZK:2.1,RON:10,CHF:55};
+  var FALL={EUR:48.15,USD:45.10,PLN:10.86,HUF:0.1317,CZK:1.9625,RON:9.0,CHF:52.14};
   var ratesP;
   function rates(){
     return ratesP=ratesP||getJSON('/api/rate').then(function(a){
