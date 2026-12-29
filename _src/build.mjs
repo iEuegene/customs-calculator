@@ -32,7 +32,7 @@ ${p.noindex?'<meta name="robots" content="noindex, follow">':`<link rel="canonic
 <meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Розмитнення.calc">
 <meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><link rel="describedby" type="text/markdown" href="/llms.txt"><meta name="theme-color" content="#0B4DA2">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><link rel="describedby" type="text/markdown" href="/llms.txt"><meta name="theme-color" content="#0B4DA2">
 <link rel="preload" href="/assets/fonts/overpass-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${v('assets/site.css')}">${p.head||''}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
