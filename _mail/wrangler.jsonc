@@ -7,5 +7,5 @@
   "vars": { "INFO": "info@rozmytnennya.com.ua" },
   // OWNER (куди приходять листи) і BREVO_KEY задаються як секрети: wrangler secret put
   "send_email": [{ "name": "EMAIL" }],
-  "kv_namespaces": [{ "binding": "THREADS", "id": "ВСТАВИТИ_ID_ПІСЛЯ_СТВОРЕННЯ" }]
+  "kv_namespaces": [{ "binding": "THREADS", "id": "c68a57636f8c43aaa3d6ddb6d2841c7a" }]
 }
