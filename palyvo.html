@@ -2,252 +2,40 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Ціни на пальне сьогодні — бензин, дизель, газ на АЗС України</title>
-<meta name="description" content="Актуальні ціни на бензин А-95, А-92, дизельне паливо (ДП) та автогаз на АЗС України сьогодні — OKKO, WOG, SOCAR, УКРНАФТА та інші мережі. Порівняння по операторах.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ціни на пальне сьогодні – бензин, дизель, газ на АЗС України</title>
+<meta name="description" content="Ціни на А-95, А-92, дизель і автогаз у мережах ОККО, WOG, SOCAR, УКРНАФТА та інших. Оновлюються щодня, можна відсортувати від найдешевшої.">
 <link rel="canonical" href="https://rozmytnennya.com.ua/palyvo">
-<meta name="robots" content="index, follow">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#16202A">
-<meta property="og:title" content="Ціни на пальне сьогодні — бензин, дизель, газ на АЗС України">
-<meta property="og:description" content="Актуальні ціни на бензин, дизель і автогаз по мережах АЗС України — порівняння цін сьогодні.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://rozmytnennya.com.ua/palyvo">
-<meta property="og:locale" content="uk_UA">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Розмитнення.calc">
+<meta property="og:title" content="Ціни на пальне сьогодні – бензин, дизель, газ на АЗС України"><meta property="og:description" content="Ціни на А-95, А-92, дизель і автогаз у мережах ОККО, WOG, SOCAR, УКРНАФТА та інших. Оновлюються щодня, можна відсортувати від найдешевшої."><meta property="og:url" content="https://rozmytnennya.com.ua/palyvo"><meta property="og:image" content="https://rozmytnennya.com.ua/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Ціни на пальне сьогодні — бензин, дизель, газ на АЗС України",
-  "url": "https://rozmytnennya.com.ua/palyvo.html",
-  "inLanguage": "uk"
-}
-</script>
-<style>
-  :root{
-    --ink:#16202A;
-    --paper:#ECEEEF;
-    --surface:#FFFFFF;
-    --line:#D6D9DA;
-    --muted:#5B6670;
-    --amber:#C98A2C;
-    --amber-ink:#7A5218;
-    --teal:#1F6F5C;
-    --teal-bg:#E1EFEA;
-    --stamp:#A6402E;
-    --radius:14px;
-    --font-display:-apple-system,'Segoe UI',system-ui,Roboto,sans-serif;
-    --font-body:-apple-system,'Segoe UI',system-ui,Roboto,sans-serif;
-    --font-mono:ui-monospace,'SF Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace;
-  }
-  *{box-sizing:border-box;}
-  .icon{width:1em; height:1em; stroke:currentColor; fill:none; vertical-align:-0.15em; flex-shrink:0;}
-  html,body{margin:0;padding:0;}
-  body{background:var(--paper); color:var(--ink); font-family:var(--font-body); -webkit-font-smoothing:antialiased;}
-  a{color:inherit;}
-  header{background:var(--ink); color:var(--paper); padding:18px 20px; display:flex; align-items:center; justify-content:space-between;}
-  header .brand{font-family:var(--font-display); font-weight:600; letter-spacing:0.03em; font-size:17px; display:flex; align-items:center; gap:8px;}
-  header .brand svg{color:var(--amber); font-size:20px;}
-  header a.iconbtn{background:transparent; border:1px solid rgba(255,255,255,0.25); color:var(--paper); width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none;}
-  main{max-width:560px; margin:0 auto; padding:20px 16px 8px;}
-  h1{font-family:var(--font-display); font-size:21px; font-weight:600; margin:4px 0 4px;}
-  .updated{font-size:13px; color:var(--muted); margin:0 0 18px;}
-  .controls{display:flex; gap:8px; margin-bottom:14px;}
-  .controls input, .controls select{height:44px; border:1.5px solid var(--line); border-radius:var(--radius); background:var(--surface); font-size:15px; font-family:var(--font-body); color:var(--ink); padding:0 12px;}
-  .controls input{flex:2;}
-  .controls select{flex:1;}
-  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface);}
-  table{width:100%; border-collapse:collapse; font-size:13.5px; min-width:480px;}
-  th{position:sticky; top:0; background:var(--surface); text-align:right; padding:10px 10px; font-weight:600; color:var(--muted); border-bottom:1px solid var(--line);}
-  th:first-child{position:sticky; left:0; text-align:left;}
-  td{padding:9px 10px; text-align:right; border-bottom:1px solid var(--line); font-family:var(--font-mono);}
-  td:first-child{position:sticky; left:0; background:var(--surface); text-align:left; font-family:var(--font-body); font-weight:500;}
-  .skel{display:inline-block; height:11px; border-radius:4px; background:var(--line); width:70%;}
-  @keyframes skel-pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
-  .skel{animation:skel-pulse 1.3s ease-in-out infinite;}
-  .source{font-size:12px; color:var(--muted); margin:12px 0 0; line-height:1.6;}
-  .source a{color:var(--amber-ink); text-decoration:underline;}
-  .cross-link{display:inline-flex; align-items:center; gap:6px; margin:20px 0 8px; font-size:14px; color:var(--amber-ink); text-decoration:none;}
-  .faq{margin-top:8px;}
-  .faq h2{font-family:var(--font-display); font-size:18px; font-weight:600; margin:22px 0 14px;}
-  .faq details{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); margin-bottom:10px; padding:0 16px;}
-  .faq summary{padding:14px 0; font-weight:500; font-size:14.5px; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;}
-  .faq summary::-webkit-details-marker{display:none;}
-  .faq summary::after{content:'+'; font-size:20px; color:var(--muted); flex-shrink:0; line-height:1;}
-  .faq details[open] summary::after{content:'\2212';}
-  .faq details p{margin:0 0 14px; font-size:13.5px; color:var(--muted); line-height:1.6;}
-  footer{max-width:560px; margin:0 auto; padding:16px 16px 32px; font-size:12px; color:var(--muted); display:flex; gap:16px; flex-wrap:wrap;}
-  footer a{color:var(--muted); text-decoration:underline;}
-</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0B4DA2">
+<link rel="preload" href="/assets/fonts/overpass-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=85d2319f">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Розмитнення.calc","url":"https://rozmytnennya.com.ua/"},{"@context":"https://schema.org","@type":"WebApplication","name":"Ціни на пальне сьогодні","url":"https://rozmytnennya.com.ua/palyvo","inLanguage":"uk","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Розмитнення.calc","item":"https://rozmytnennya.com.ua/"},{"@type":"ListItem","position":2,"name":"Ціни на пальне","item":"https://rozmytnennya.com.ua/palyvo"}]}]</script>
 </head>
 <body>
-
-<header>
-  <a href="/" class="brand"><svg class="icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 17.85h-18c0 -4.05 1.421 -4.05 3.79 -4.05c5.21 0 1.21 -4.59 1.21 -6.8a4 4 0 1 1 8 0c0 2.21 -4 6.8 1.21 6.8c2.369 0 3.79 0 3.79 4.05" /><path d="M5 21h14" /></svg>Розмитнення.calc</a>
-  <a href="/" class="iconbtn" aria-label="До калькулятора розмитнення"><svg class="icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6l6 6" /><path d="M3 12h18" /></svg></a>
-</header>
-
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><i aria-hidden="true">UA</i>Розмитнення.calc</a>
+<nav aria-label="Основне"><a href="/">Розмитнення</a><a href="/palyvo" aria-current="page">Ціни на пальне</a><a href="/vidstan-mizh-mistamy">Відстані</a><a href="/kamery-shvydkosti">Камери</a><a href="/shynnyi-kalkuliator">Шини</a></nav>
+<details class="menu"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l16 0" /><path d="M4 12l16 0" /><path d="M4 18l16 0" /></svg>Інструменти</summary><div class="panel"><div class="wrap"><div class="groups"><div><h3>Купівля й оформлення</h3><ul><li><a href="/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14" /><path d="M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1" /><path d="M8 14l0 .01" /><path d="M12 14l0 .01" /><path d="M16 14l0 .01" /><path d="M8 17l0 .01" /><path d="M12 17l0 .01" /><path d="M16 17l0 .01" /></svg><span><b>Розмитнення авто</b><small>Мито, акциз, ПДВ і пенсійний збір</small></span></a></li><li><a href="/pereoformlennia-avto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M5 8v-3a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5" /><path d="M3 14a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M4.5 17l-1.5 5l3 -1.5l3 1.5l-1.5 -5" /></svg><span><b>Переоформлення авто</b><small>Сервісний центр, податок, пенсійний збір</small></span></a></li></ul></div><div><h3>Паливо і поїздки</h3><ul><li><a href="/zariadka-elektromobilia"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 7l-1 1" /><path d="M14 11h1a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0v-7l-3 -3" /><path d="M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14" /><path d="M9 11.5l-1.5 2.5h3l-1.5 2.5" /><path d="M3 20l12 0" /><path d="M4 8l10 0" /></svg><span><b>Зарядка електромобіля</b><small>Вдома, на станції, проти бензину</small></span></a></li><li><a href="/palyvo" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 11h1a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0v-7l-3 -3" /><path d="M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14" /><path d="M3 20l12 0" /><path d="M18 7v1a1 1 0 0 0 1 1h1" /><path d="M4 11l10 0" /></svg><span><b>Ціни на пальне</b><small>36 мереж АЗС, оновлення щодня</small></span></a></li><li><a href="/kalkuliator-palnoho"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M13.41 10.59l2.59 -2.59" /><path d="M7 12a5 5 0 0 1 5 -5" /></svg><span><b>Калькулятор палива</b><small>Витрата на 100 км, ціна поїздки</small></span></a></li><li><a href="/vidstan-mizh-mistamy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4" /><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /></svg><span><b>Відстань між містами</b><small>Кілометри, час і ціна дороги</small></span></a></li><li><a href="/kamery-shvydkosti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2" /><path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></svg><span><b>Карта камер швидкості</b><small>426 камер, ліміт на кожній</small></span></a></li><li><a href="/vinietky"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l4 -14" /><path d="M16 5l4 14" /><path d="M12 8v-2" /><path d="M12 13v-2" /><path d="M12 18v-2" /></svg><span><b>Віньєтки в Європі</b><small>Угорщина, Чехія, Австрія та інші</small></span></a></li></ul></div><div><h3>Шини та одиниці</h3><ul><li><a href="/shynnyi-kalkuliator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M3 12h6" /><path d="M15 12h6" /><path d="M13.6 9.4l3.4 -4.8" /><path d="M10.4 14.6l-3.4 4.8" /><path d="M7 4.6l3.4 4.8" /><path d="M13.6 14.6l3.4 4.8" /></svg><span><b>Шинний калькулятор</b><small>Порівняння двох розмірів</small></span></a></li><li><a href="/indeksy-shyn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3" /></svg><span><b>Індекси шин</b><small>Швидкість, навантаження, дата DOT</small></span></a></li><li><a href="/myli-v-kilometry"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10h14l-4 -4" /><path d="M17 14h-14l4 4" /></svg><span><b>Милі в кілометри</b><small>Пробіг і швидкість авто зі США</small></span></a></li><li><a href="/mpg-v-litry"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l4 4l-14 14l-4 -4l14 -14" /><path d="M16 7l-1.5 -1.5" /><path d="M13 10l-1.5 -1.5" /><path d="M10 13l-1.5 -1.5" /><path d="M7 16l-1.5 -1.5" /></svg><span><b>MPG в літри на 100 км</b><small>Плюс PSI, галони, Фаренгейт</small></span></a></li></ul></div></div></div></div></details>
+</div></header>
 <main>
-  <h1>Ціни на пальне сьогодні</h1>
-  <p class="updated" id="updated">Оновлюється — завантаження…</p>
+<div class="wrap">
+<div class="lead"><p class="crumbs"><a href="/">Головна</a> / Ціни на пальне</p><h1>Ціни на пальне сьогодні</h1><p><span id="updated">Завантажуємо свіжі ціни</span></p></div>
 
-  <div class="controls">
-    <input id="search" type="text" placeholder="Пошук мережі АЗС...">
-    <select id="sortby">
-      <option value="a95">А-95</option>
-      <option value="a96">А-95+</option>
-      <option value="a92">А-92</option>
-      <option value="dt">ДП</option>
-      <option value="lpg">Газ</option>
-    </select>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Мережа</th>
-          <th>А-95+</th>
-          <th>А-95</th>
-          <th>А-92</th>
-          <th>ДП</th>
-          <th>Газ</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
-
-  <p class="source">Дані: <a href="https://index.minfin.com.ua/ua/markets/fuel/tm/">Мінфін</a>, за інформацією Консалтингової групи А-95. Ціни орієнтовні, можуть відрізнятись на конкретній АЗС.</p>
-
-  <a href="/" class="cross-link"><svg class="icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7h-3a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-3" /><path d="M8 12h4l9 -9l3 3l-9 9v4" /><path d="M16 5l3 3" /></svg>Порахувати розмитнення авто</a>
-
-  <section class="faq" aria-labelledby="faq-heading">
-    <h2 id="faq-heading">Часті запитання про ціни на пальне</h2>
-
-    <details>
-      <summary>Скільки коштує пальне сьогодні?</summary>
-      <p>Ціни різняться залежно від мережі АЗС та регіону. У таблиці вище — актуальні середньозважені ціни по основних операторах України на бензин А-95, А-92, дизельне паливо та автогаз.</p>
-    </details>
-
-    <details>
-      <summary>Чому ціни на пальне відрізняються на різних АЗС?</summary>
-      <p>Кожна мережа встановлює ціну самостійно, залежно від логістики, постачальника, курсу валют і власної цінової політики. Різниця між найдешевшою і найдорожчою мережею може сягати кількох гривень за літр.</p>
-    </details>
-
-    <details>
-      <summary>Що означає ДП і ДТ у цінах на пальне?</summary>
-      <p>ДП і ДТ — це скорочення від "дизельне паливо" і "дизельне топливо" (рос.), обидва позначають один і той самий вид пального — дизель.</p>
-    </details>
-
-    <details>
-      <summary>Чим відрізняється А-92, А-95 і А-95+?</summary>
-      <p>Цифра означає октанове число бензину — чим воно вище, тим стійкіше паливо до детонації. А-95+ — це преміальний бензин з додатковими присадками для очищення двигуна, зазвичай дорожчий за звичайний А-95.</p>
-    </details>
-
-    <details>
-      <summary>Чому дизель ще називають соляркою?</summary>
-      <p>"Солярка" — розмовна, побутова назва дизельного палива, яка залишилась з радянських часів. Офіційно це те саме дизельне паливо (ДП), яке продається на АЗС.</p>
-    </details>
-
-    <details>
-      <summary>Що таке автогаз і чим він відрізняється від пропану?</summary>
-      <p>Автогаз (LPG) — це скраплений газ, суміш пропану й бутану, яким заправляють автомобілі з газобалонним обладнанням. У побуті слова "автогаз" і "пропан" часто вживають як синоніми.</p>
-    </details>
-
-    <details>
-      <summary>Звідки беруться дані про ціни на цій сторінці?</summary>
-      <p>Дані надає Консалтингова група А-95 — профільна аналітична компанія на ринку нафтопродуктів України, чиї дані також використовують провідні українські медіа.</p>
-    </details>
-
-    <details>
-      <summary>Як часто оновлюються ціни?</summary>
-      <p>Ціни оновлюються щодня. Точний час останнього оновлення вказано під заголовком сторінки.</p>
-    </details>
-
-    <details>
-      <summary>Чи можна побачити ціни по областях України?</summary>
-      <p>Наразі сторінка показує середні ціни по мережах на всю Україну. Розбивку по областях плануємо додати окремо.</p>
-    </details>
-  </section>
+<div class="bar" style="max-width:46rem;grid-template-columns:1fr 1fr"><div><label class="vh" for="q">Мережа АЗС</label><input type="text" id="q" placeholder="Назва мережі"></div><div><label class="vh" for="s">Сортувати за</label><select id="s"><option value="a95">Найдешевший А-95</option><option value="a96">Найдешевший А-95+</option><option value="a92">Найдешевший А-92</option><option value="dt">Найдешевший дизель</option><option value="lpg">Найдешевший газ</option></select></div></div>
+<div class="tw" style="max-width:46rem"><table><thead><tr><th>Мережа</th><th class="n">А-95+</th><th class="n">А-95</th><th class="n">А-92</th><th class="n">Дизель</th><th class="n">Газ</th></tr></thead><tbody id="rows"><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p class="under">Ціни в гривнях за літр. Джерело: <a href="https://index.minfin.com.ua/ua/markets/fuel/tm/" rel="noopener">Мінфін</a> за даними Консалтингової групи А-95. На конкретній АЗС ціна може відрізнятись.</p>
+<div class="txt"><h2>Що робити з цими цифрами</h2>
+<p>Різниця між найдорожчою і найдешевшою мережею часто перевищує 8 грн за літр. На баку 50 літрів це понад 400 грн. Скільки це у вашій поїздці, порахує <a href="/kalkuliator-palnoho">калькулятор палива</a>, а для маршруту між містами є <a href="/vidstan-mizh-mistamy">калькулятор відстані</a>.</p>
+<details><summary>Чим відрізняються А-95 і А-95+?</summary><p>Октанове число однакове. У "плюсі" додані мийні присадки, і коштує він на кілька гривень дорожче.</p></details><details><summary>Що таке ДП?</summary><p>Дизельне паливо. У таблиці це колонка "Дизель".</p></details><details><summary>Чому ціна на стелі інша?</summary><p>У таблиці середня ціна мережі. У великих містах і на трасах вона зазвичай вища, плюс картка лояльності дає знижку, якої тут не видно.</p></details><details><summary>Як часто оновлюються ціни?</summary><p>Щодня. Дата останнього оновлення стоїть під заголовком.</p></details></div>
+</div>
+<section class="all" style=""><div class="wrap"><h2>Усі інструменти для водія</h2><div class="groups"><div><h3>Купівля й оформлення</h3><ul><li><a href="/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14" /><path d="M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1" /><path d="M8 14l0 .01" /><path d="M12 14l0 .01" /><path d="M16 14l0 .01" /><path d="M8 17l0 .01" /><path d="M12 17l0 .01" /><path d="M16 17l0 .01" /></svg><span><b>Розмитнення авто</b><small>Мито, акциз, ПДВ і пенсійний збір</small></span></a></li><li><a href="/pereoformlennia-avto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M5 8v-3a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5" /><path d="M3 14a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M4.5 17l-1.5 5l3 -1.5l3 1.5l-1.5 -5" /></svg><span><b>Переоформлення авто</b><small>Сервісний центр, податок, пенсійний збір</small></span></a></li></ul></div><div><h3>Паливо і поїздки</h3><ul><li><a href="/zariadka-elektromobilia"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 7l-1 1" /><path d="M14 11h1a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0v-7l-3 -3" /><path d="M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14" /><path d="M9 11.5l-1.5 2.5h3l-1.5 2.5" /><path d="M3 20l12 0" /><path d="M4 8l10 0" /></svg><span><b>Зарядка електромобіля</b><small>Вдома, на станції, проти бензину</small></span></a></li><li><a href="/palyvo" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 11h1a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0v-7l-3 -3" /><path d="M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14" /><path d="M3 20l12 0" /><path d="M18 7v1a1 1 0 0 0 1 1h1" /><path d="M4 11l10 0" /></svg><span><b>Ціни на пальне</b><small>36 мереж АЗС, оновлення щодня</small></span></a></li><li><a href="/kalkuliator-palnoho"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M13.41 10.59l2.59 -2.59" /><path d="M7 12a5 5 0 0 1 5 -5" /></svg><span><b>Калькулятор палива</b><small>Витрата на 100 км, ціна поїздки</small></span></a></li><li><a href="/vidstan-mizh-mistamy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4" /><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /></svg><span><b>Відстань між містами</b><small>Кілометри, час і ціна дороги</small></span></a></li><li><a href="/kamery-shvydkosti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2" /><path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></svg><span><b>Карта камер швидкості</b><small>426 камер, ліміт на кожній</small></span></a></li><li><a href="/vinietky"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l4 -14" /><path d="M16 5l4 14" /><path d="M12 8v-2" /><path d="M12 13v-2" /><path d="M12 18v-2" /></svg><span><b>Віньєтки в Європі</b><small>Угорщина, Чехія, Австрія та інші</small></span></a></li></ul></div><div><h3>Шини та одиниці</h3><ul><li><a href="/shynnyi-kalkuliator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M3 12h6" /><path d="M15 12h6" /><path d="M13.6 9.4l3.4 -4.8" /><path d="M10.4 14.6l-3.4 4.8" /><path d="M7 4.6l3.4 4.8" /><path d="M13.6 14.6l3.4 4.8" /></svg><span><b>Шинний калькулятор</b><small>Порівняння двох розмірів</small></span></a></li><li><a href="/indeksy-shyn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3" /></svg><span><b>Індекси шин</b><small>Швидкість, навантаження, дата DOT</small></span></a></li><li><a href="/myli-v-kilometry"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10h14l-4 -4" /><path d="M17 14h-14l4 4" /></svg><span><b>Милі в кілометри</b><small>Пробіг і швидкість авто зі США</small></span></a></li><li><a href="/mpg-v-litry"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l4 4l-14 14l-4 -4l14 -14" /><path d="M16 7l-1.5 -1.5" /><path d="M13 10l-1.5 -1.5" /><path d="M10 13l-1.5 -1.5" /><path d="M7 16l-1.5 -1.5" /></svg><span><b>MPG в літри на 100 км</b><small>Плюс PSI, галони, Фаренгейт</small></span></a></li></ul></div></div></div></section>
 </main>
+<footer><div class="wrap"><span>© 2026 Розмитнення.calc</span><a href="/pro-sait">Про сайт і джерела даних</a><a href="/terms">Умови використання</a><a href="/privacy">Політика конфіденційності</a></div></footer>
 
-<footer>
-  <span>© 2026 Розмитнення.calc</span>
-  <a href="/terms.html">Умови використання</a>
-  <a href="/privacy.html">Політика конфіденційності</a>
-</footer>
-
-<script>
-(function(){
-  var data = [];
-
-  function fmt(v){ return v == null ? '—' : v.toFixed(2); }
-
-  function render(){
-    var q = document.getElementById('search').value.trim().toLowerCase();
-    var sortKey = document.getElementById('sortby').value;
-    var filtered = data.filter(function(r){ return r.name.toLowerCase().indexOf(q) !== -1; });
-    filtered.sort(function(a,b){
-      var av = a[sortKey], bv = b[sortKey];
-      if (av == null) return 1;
-      if (bv == null) return -1;
-      return av - bv;
-    });
-    var rows = document.getElementById('rows');
-    rows.innerHTML = '';
-    filtered.forEach(function(r){
-      var tr = document.createElement('tr');
-      tr.innerHTML =
-        '<td>' + r.name + '</td>' +
-        '<td>' + fmt(r.a96) + '</td>' +
-        '<td>' + fmt(r.a95) + '</td>' +
-        '<td>' + fmt(r.a92) + '</td>' +
-        '<td>' + fmt(r.dt) + '</td>' +
-        '<td>' + fmt(r.lpg) + '</td>';
-      rows.appendChild(tr);
-    });
-  }
-
-  function renderSkeleton(count){
-    var rows = document.getElementById('rows');
-    var html = '';
-    for (var i = 0; i < count; i++) {
-      html += '<tr>' +
-        '<td><span class="skel" style="width:60%;"></span></td>' +
-        '<td><span class="skel"></span></td>' +
-        '<td><span class="skel"></span></td>' +
-        '<td><span class="skel"></span></td>' +
-        '<td><span class="skel"></span></td>' +
-        '<td><span class="skel"></span></td>' +
-        '</tr>';
-    }
-    rows.innerHTML = html;
-  }
-
-  document.getElementById('search').addEventListener('input', render);
-  document.getElementById('sortby').addEventListener('change', render);
-
-  renderSkeleton(36);
-
-  var updatedEl = document.getElementById('updated');
-  fetch('/api/fuel-prices')
-    .then(function(res){
-      if (!res.ok) throw new Error('http ' + res.status);
-      return res.json();
-    })
-    .then(function(payload){
-      data = payload.networks || [];
-      updatedEl.textContent = 'Оновлено ' + payload.updated + ' · джерело: Мінфін';
-      render();
-    })
-    .catch(function(){
-      updatedEl.textContent = 'Дані тимчасово недоступні, спробуйте оновити сторінку пізніше.';
-      document.getElementById('rows').innerHTML = '';
-    });
-})();
-</script>
+<script src="/assets/app.js?v=f51183b9"></script><script src="/assets/js/prices.js?v=7a2df90c"></script>
 </body>
 </html>

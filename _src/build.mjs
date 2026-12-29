@@ -1,0 +1,58 @@
+// Збірка: node _src/build.mjs. Генерує *.html, sitemap.xml у корінь репозиторію.
+import fs from 'fs';import path from 'path';import crypto from 'crypto';import {fileURLToPath} from 'url';
+import {icon} from './lib.mjs';import {pages} from './pages.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')+'/';
+const SITE='https://rozmytnennya.com.ua/',DATE='2026-12-29';
+const v=f=>'/'+f+'?v='+crypto.createHash('md5').update(fs.readFileSync(root+f)).digest('hex').slice(0,8);
+const tools=pages.filter(p=>p.group);
+const GROUPS=['Купівля й оформлення','Паливо і поїздки','Шини та одиниці'];
+const href=p=>p.slug?'/'+p.slug:'/';
+const list=cur=>`<div class="groups">${GROUPS.map(g=>`<div><h3>${g}</h3><ul>${tools.filter(p=>p.group===g).map(p=>`<li><a href="${href(p)}"${p===cur?' aria-current="page"':''}>${icon(p.icon)}<span><b>${p.name}</b><small>${p.short}</small></span></a></li>`).join('')}</ul></div>`).join('')}</div>`;
+const nav=['','palyvo','vidstan-mizh-mistamy','kamery-shvydkosti','shynnyi-kalkuliator'].map(s=>pages.find(p=>p.slug===s));
+function html(p){
+  const url=SITE+p.slug,mini=!!p.sign;
+  const ld=[{'@context':'https://schema.org','@type':'WebSite',name:'Розмитнення.calc',url:SITE}];
+  if(p.group)ld.push({'@context':'https://schema.org','@type':'WebApplication',name:p.h1,url,inLanguage:'uk',applicationCategory:'UtilitiesApplication',operatingSystem:'Web',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'UAH'}});
+  if(p.slug)ld.push({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Розмитнення.calc',item:SITE},{'@type':'ListItem',position:2,name:p.name||p.h1,item:url}]});
+  return `<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${p.title}</title>
+<meta name="description" content="${p.desc}">
+${p.noindex?'<meta name="robots" content="noindex, follow">':`<link rel="canonical" href="${url}">
+<meta name="robots" content="index, follow, max-image-preview:large">`}
+<meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Розмитнення.calc">
+<meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0B4DA2">
+<link rel="preload" href="/assets/fonts/overpass-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${v('assets/site.css')}">${p.head||''}
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body${mini?' class="has-mini"':''}>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><i aria-hidden="true">UA</i>Розмитнення.calc</a>
+<nav aria-label="Основне">${nav.map(n=>`<a href="${href(n)}"${n===p?' aria-current="page"':''}>${n.nav}</a>`).join('')}</nav>
+<details class="menu"><summary>${icon('menu-2')}Інструменти</summary><div class="panel"><div class="wrap">${list(p)}</div></div></details>
+</div></header>
+<main>
+<div class="wrap">
+<div class="lead">${p.slug&&!p.noindex?`<p class="crumbs"><a href="/">Головна</a> / ${p.name||p.h1}</p>`:''}<h1>${p.h1}</h1>${p.lead?`<p>${p.lead}</p>`:''}</div>
+${p.form?`<div class="tool"><form id="calc" autocomplete="off">${p.form}</form>
+<div class="stick"><section class="sign${p.sign==='go'?' go':''}" id="result" aria-live="polite" aria-label="Результат"${p.mh?` style="--mh:${p.mh}px"`:''}><div><p class="cap">${p.cap||'Результат'}</p><p class="total">…</p><dl></dl><p class="note"></p><div class="acts"><button type="button" data-act="share">${icon('share-2')}<span>Поділитись</span></button><button type="button" data-act="print">${icon('printer')}<span>PDF</span></button></div></div></section>${p.under?`<p class="under">${p.under}</p>`:''}</div></div>`:''}
+${p.body||''}
+<div class="txt">${p.text||''}</div>
+</div>
+<section class="all" style="${p.noindex?'margin-top:20px':''}"><div class="wrap"><h2>Усі інструменти для водія</h2>${list(p)}</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Розмитнення.calc</span><a href="/pro-sait">Про сайт і джерела даних</a><a href="/terms">Умови використання</a><a href="/privacy">Політика конфіденційності</a></div></footer>
+${mini?`<a class="mini${p.sign==='go'?' go':''}" href="#result"><span></span><b></b></a>`:''}
+<script src="${v('assets/app.js')}"></script>${(p.js||[]).map(j=>`<script src="${j.includes('leaflet')?'/'+j:v(j)}"></script>`).join('')}
+</body>
+</html>
+`;}
+for(const p of pages){const h=html(p);if(/[—«»]/.test(h))throw new Error('Заборонений символ: '+p.slug+' '+h.match(/.{30}[—«»].{30}/)?.[0]);fs.writeFileSync(root+(p.file||p.slug||'index')+'.html',h)}
+fs.writeFileSync(root+'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.filter(p=>!p.noindex&&!p.nomap).map(p=>`  <url><loc>${SITE+p.slug}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')+'\n</urlset>\n');
+console.log('Зібрано сторінок:',pages.length);

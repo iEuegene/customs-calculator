@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rozmytnennya-v2';
+const CACHE_NAME = 'rozmytnennya-v3';
 const APP_SHELL = [
   '/',
   '/favicon.svg',
@@ -28,6 +28,9 @@ self.addEventListener('activate', function (event) {
 
 self.addEventListener('fetch', function (event) {
   const url = new URL(event.request.url);
+
+  // Чужі домени (плитки карти) і не-GET запити не чіпаємо.
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
 
   // Exchange rate: always try the network first (rates change), fall back to
   // the last cached response if the user is offline.

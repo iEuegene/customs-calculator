@@ -1,0 +1,18 @@
+(function(){
+  var PM={2026:3328,2027:3691},now=new Date().getFullYear();
+  if(now>=2027)T.set('ry','2027');
+  T.form(function(v){
+    var first=v.kind==='first';
+    T.$('#f-first').hidden=!first;T.$('#f-sale').hidden=first;T.$('#f-plates').hidden=first;
+    if(first){
+      var pm=PM[v.ry],k=v.ev?0:v.price<=165*pm?.03:v.price<=290*pm?.04:.05,p=v.price*k;
+      T.show({cap:'Платить власник',total:T.uah(p+1306),rows:[['Пенсійний збір',T.uah(p),v.ev?'Електромобілі звільнені':T.fmt(k*100)+'% від вартості'],['Послуги сервісного центру',T.uah(1306),'Орієнтовно, як за перереєстрацію з номерами']],note:'Митні платежі сюди не входять, їх рахує <a href="/" style="color:inherit">калькулятор розмитнення</a>.'});
+      return;
+    }
+    var pl=v.plates==='new'?350:0,buy=956+pl,pit=v.sale==='1'?0:v.sale==='2'?.05:.18,w=v.sale==='1'?0:.05,tax=v.price*(pit+w);
+    var rows=[['Адміністративна послуга',T.uah(350)],['Бланк свідоцтва',T.uah(606)]];
+    if(pl)rows.push(['Номерний знак',T.uah(350)]);
+    rows.push(['Податок продавця',T.uah(tax),tax?T.fmt(pit*100)+'% ПДФО і 5% військового збору':'Перший продаж за рік без податку']);
+    T.show({cap:'Платить покупець',total:T.uah(buy),rows:rows,note:tax?'Продавець після податку отримає '+T.uah(v.price-tax)+'.':''});
+  });
+})();

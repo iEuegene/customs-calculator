@@ -1,10 +1,19 @@
-# Для маніфесту та іконок — коротке кешування або перевірка оновлень
 /manifest.json
   Cache-Control: public, max-age=0, must-revalidate
 
 /*.png
   Cache-Control: public, max-age=3600
 
-# Для API-ендпоінтів — взагалі забороняємо кешувати
-/api/*
+# Версія файлу є в адресі (?v=), тому можна кешувати надовго
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/data/cameras.json
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/api/rate
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/api/fuel-prices
   Cache-Control: no-store, no-cache, must-revalidate
