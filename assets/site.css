@@ -159,3 +159,4 @@ footer a{color:var(--muted)}
 .cs{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .seg.c2{grid-template-columns:1fr 1fr}.seg.c4{grid-template-columns:repeat(4,1fr);gap:6px}.seg.c4 span{padding:6px 3px;font-size:14.5px}
 #altrows b,td b{white-space:nowrap}
+#f-own .f,#f-euro .f,#f-first .f{margin-bottom:18px}
