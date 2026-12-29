@@ -2,7 +2,7 @@
 import fs from 'fs';import path from 'path';import crypto from 'crypto';import {fileURLToPath} from 'url';
 import {icon} from './lib.mjs';import {pages} from './pages.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')+'/';
-const SITE='https://rozmytnennya.com.ua/',DATE='2026-12-29';
+const SITE='https://rozmytnennya.com.ua/',DATE='2026-12-30';
 const v=f=>'/'+f+'?v='+crypto.createHash('md5').update(fs.readFileSync(root+f)).digest('hex').slice(0,8);
 const tools=pages.filter(p=>p.group);
 const GROUPS=['Купівля й оформлення','Паливо і поїздки','Шини та одиниці'];
