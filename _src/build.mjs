@@ -26,7 +26,7 @@ ${p.noindex?'<meta name="robots" content="noindex, follow">':`<link rel="canonic
 <meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Розмитнення.calc">
 <meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0B4DA2">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json"><link rel="describedby" type="text/markdown" href="/llms.txt"><meta name="theme-color" content="#0B4DA2">
 <link rel="preload" href="/assets/fonts/overpass-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${v('assets/site.css')}">${p.head||''}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -55,4 +55,25 @@ ${mini?`<a class="mini${p.sign==='go'?' go':''}" href="#result"><span></span><b>
 `;}
 for(const p of pages){const h=html(p);if(/[—«»]/.test(h))throw new Error('Заборонений символ: '+p.slug+' '+h.match(/.{30}[—«»].{30}/)?.[0]);fs.writeFileSync(root+(p.file||p.slug||'index')+'.html',h)}
 fs.writeFileSync(root+'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.filter(p=>!p.noindex&&!p.nomap).map(p=>`  <url><loc>${SITE+p.slug}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')+'\n</urlset>\n');
+// llms.txt за специфікацією v2.1: https://llmstxt.org/
+const item=p=>`- [${p.name||p.h1}](${SITE+p.slug}): ${p.desc}`;
+const llms=`# Розмитнення.calc
+
+> Безкоштовні калькулятори й довідкові дані для водіїв в Україні: розмитнення і переоформлення авто, ціни на пальне, відстані, камери швидкості, віньєтки, шини, акумулятор. Мова сайту українська, реєстрації немає.
+
+Станом на ${DATE}. Суми орієнтовні: остаточну визначає митниця, сервісний центр МВС або продавець послуги. Сайт не є державним.
+
+- Розрахунки виконує JavaScript у браузері. Формули, ставки, таблиці й відповіді на часті питання є в HTML кожної сторінки.
+- Курс НБУ, ціни на пальне і перелік камер оновлюються щодня, тому поточні значення беріть зі сторінки, а не з цього файлу.
+- Поля калькуляторів можна заповнити через адресу. Приклад: ${SITE}rozmytnennia-avto?fuel=diesel&volume=2000&year=2018&cy=2027&cost=12000&cur=EUR&origin=eu
+- Джерела і дати перевірки зібрані на сторінці "Про сайт".
+
+${GROUPS.map(g=>`## ${g}\n\n${tools.filter(p=>p.group===g).map(item).join('\n')}`).join('\n\n')}
+
+## Про сайт
+
+${['pro-sait','terms','privacy'].map(x=>item(pages.find(p=>p.slug===x))).join('\n')}
+`;
+if(/[—«»]/.test(llms))throw new Error('Заборонений символ у llms.txt');
+fs.writeFileSync(root+'llms.txt',llms);
 console.log('Зібрано сторінок:',pages.length);

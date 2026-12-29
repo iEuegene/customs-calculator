@@ -17,3 +17,8 @@
 
 /api/fuel-prices
   Cache-Control: no-store, no-cache, must-revalidate
+
+# Файл для AI-агентів, у видачі не потрібен
+/llms.txt
+  Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex
