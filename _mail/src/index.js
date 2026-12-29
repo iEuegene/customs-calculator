@@ -97,6 +97,12 @@ async function outbound(message, env, raw, t) {
 }
 
 export default {
+  // Brevo вимикає API-ключ після 90 днів без запитів, тому раз на тиждень читаємо статистику.
+  async scheduled(event, env) {
+    const r = await fetch('https://api.brevo.com/v3/smtp/statistics/aggregatedReport?days=1', { headers: { 'api-key': env.BREVO_KEY, accept: 'application/json' } });
+    if (!r.ok) console.error('brevo ping', r.status, await r.text());
+  },
+
   async email(message, env) {
     const [local] = low(message.to).split('@');
     const m = local.match(/^r-([0-9a-f]{32})$/);

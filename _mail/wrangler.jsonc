@@ -6,6 +6,7 @@
   "observability": { "enabled": true },
   "vars": { "INFO": "info@rozmytnennya.com.ua" },
   // OWNER (куди приходять листи) і BREVO_KEY задаються як секрети: wrangler secret put
+  "triggers": { "crons": ["17 6 * * 1"] },
   "send_email": [{ "name": "EMAIL" }],
   "kv_namespaces": [{ "binding": "THREADS", "id": "c68a57636f8c43aaa3d6ddb6d2841c7a" }]
 }
