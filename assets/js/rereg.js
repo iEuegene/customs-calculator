@@ -6,7 +6,7 @@
     var e=v.cert==='e',bl=e?0:BL;T.$('#f-first').hidden=!first;T.$('#f-sale').hidden=first;T.$('#f-plates').hidden=first;T.$('#f-own').hidden=first||+v.ry<2027;
     if(first){
       var pm=PM[v.ry],k=v.ev?0:v.price<=165*pm?.03:v.price<=290*pm?.04:.05,p=v.price*k;
-      T.show({cap:'Платить власник',total:T.uah(p+700+bl),rows:[['Пенсійний збір',T.uah(p),v.ev?'Електромобілі звільнені':T.fmt(k*100)+'% від вартості'],['Послуги сервісного центру',T.uah(700+bl),'Орієнтовно, як за перереєстрацію з номерами']],note:'Митні платежі сюди не входять, їх рахує <a href="/" style="color:inherit">калькулятор розмитнення</a>.'});
+      T.show({cap:'Платить власник',total:T.uah(p+700+bl),rows:[['Пенсійний збір',T.uah(p),v.ev?'Електромобілі звільнені':T.fmt(k*100)+'% від вартості'],['Послуги сервісного центру',T.uah(700+bl),'Орієнтовно, як за перереєстрацію з номерами']],note:'Митні платежі сюди не входять, їх рахує <a href="/rozmytnennia-avto" style="color:inherit">калькулятор розмитнення</a>.'});
       return;
     }
     var pl=v.plates==='new'?350:0,buy=350+bl+pl,fast=+v.ry>=2027&&v.own==='short',pit=fast||v.sale==='3'?.18:v.sale==='2'?.05:0,w=pit?.05:0,tax=v.price*(pit+w);

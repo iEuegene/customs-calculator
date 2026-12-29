@@ -8,7 +8,7 @@ const tools=pages.filter(p=>p.group);
 const GROUPS=['Купівля й оформлення','Паливо і поїздки','Шини та одиниці'];
 const href=p=>p.slug?'/'+p.slug:'/';
 const list=cur=>`<div class="groups">${GROUPS.map(g=>`<div><h3>${g}</h3><ul>${tools.filter(p=>p.group===g).map(p=>`<li><a href="${href(p)}"${p===cur?' aria-current="page"':''}>${icon(p.icon)}<span><b>${p.name}</b><small>${p.short}</small></span></a></li>`).join('')}</ul></div>`).join('')}</div>`;
-const nav=['','palyvo','vidstan-mizh-mistamy','kamery-shvydkosti','shynnyi-kalkuliator'].map(s=>pages.find(p=>p.slug===s));
+const nav=['rozmytnennia-avto','palyvo','vidstan-mizh-mistamy','kamery-shvydkosti','shynnyi-kalkuliator'].map(s=>pages.find(p=>p.slug===s));
 function html(p){
   const url=SITE+p.slug,mini=!!p.sign;
   const ld=[{'@context':'https://schema.org','@type':'WebSite',name:'Розмитнення.calc',url:SITE}];
@@ -31,7 +31,7 @@ ${p.noindex?'<meta name="robots" content="noindex, follow">':`<link rel="canonic
 <link rel="stylesheet" href="${v('assets/site.css')}">${p.head||''}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
-<body${mini?' class="has-mini"':''}>
+<body${mini?' class="has-mini"':p.home?' class="home"':''}>
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><i aria-hidden="true">UA</i>Розмитнення.calc</a>
 <nav aria-label="Основне">${nav.map(n=>`<a href="${href(n)}"${n===p?' aria-current="page"':''}>${n.nav}</a>`).join('')}</nav>
@@ -45,7 +45,7 @@ ${p.form?`<div class="tool"><form id="calc" autocomplete="off">${p.form}</form>
 ${p.body||''}
 <div class="txt">${p.text||''}</div>
 </div>
-<section class="all" style="${p.noindex?'margin-top:20px':''}"><div class="wrap"><h2>Усі інструменти для водія</h2>${list(p)}</div></section>
+${p.home?'':`<section class="all" style="${p.noindex?'margin-top:20px':''}"><div class="wrap"><h2>Усі інструменти для водія</h2>${list(p)}</div></section>`}
 </main>
 <footer><div class="wrap"><span>© 2026 Розмитнення.calc</span><a href="/pro-sait">Про сайт і джерела даних</a><a href="/terms">Умови використання</a><a href="/privacy">Політика конфіденційності</a></div></footer>
 ${mini?`<a class="mini${p.sign==='go'?' go':''}" href="#result"><span></span><b></b></a>`:''}

@@ -160,3 +160,24 @@ footer a{color:var(--muted)}
 .seg.c2{grid-template-columns:1fr 1fr}.seg.c4{grid-template-columns:repeat(4,1fr);gap:6px}.seg.c4 span{padding:6px 3px;font-size:14.5px}
 #altrows b,td b{white-space:nowrap}
 #f-own .f,#f-euro .f,#f-first .f{margin-bottom:18px}
+
+/* home: дорожні вказівники */
+.boards{display:grid;gap:16px;align-items:start}
+.rs{border-radius:18px;padding:7px;color:#fff;background:var(--blue)}
+.rs.green{background:var(--green)}
+.rs.white{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.rs>div{border:2.5px solid currentColor;border-radius:12px;padding:16px 16px 6px}
+.rs h2{font:800 clamp(21px,3.4vw,25px)/1.2 var(--head);margin:0 0 8px}
+.rs ul{list-style:none;margin:0;padding:0}
+.rs li{border-top:1px solid rgba(255,255,255,.38)}
+.rs.white li{border-color:var(--line)}
+.rs a{display:flex;align-items:center;gap:12px;min-height:66px;padding:9px 0;color:inherit;text-decoration:none}
+.rs .ic{font-size:21px}
+.rs .nm{flex:1;min-width:0;font-weight:600;font-size:16.5px;line-height:1.3}
+.rs small{display:block;font:400 13.5px/1.35 var(--body);opacity:.9;margin-top:1px}
+.rs .fg{text-align:right;flex:none;max-width:44%}
+.rs .fg b{font:700 20px/1.15 var(--head);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rs a:hover .nm{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:860px){.boards{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:22px}.rs.green{grid-column:2;grid-row:1/span 2}}
+@media(max-width:400px){.rs>div{padding:14px 12px 4px}.rs a{gap:10px}.rs .nm small{display:none}.rs .fg b{font-size:18px}}
+.home main{padding-bottom:46px}
