@@ -49,7 +49,7 @@
   }
   function calc(v){
     var ev=v.fuel==='electro',hy=v.fuel==='hybrid',bm=v.m==='budget';
-    T.$('#f-cost').hidden=bm;['#f-bud','#f-extra','#bt'].forEach(function(x){T.$(x).hidden=!bm});
+    T.$('#f-cost').hidden=bm;['#f-bud','#f-etc','#bt'].forEach(function(x){T.$(x).hidden=!bm});
     // У бюджетній вкладці сума стоїть першою, у звичайній після двигуна і років
     var row=T.$('#f-cost').parentNode,at=T.$(bm?'.tabs':'#f-years');if(at.nextElementSibling!==row)at.after(row);
     T.$('#f-hsub').hidden=!hy;T.$('#f-volume').hidden=ev;T.$('#f-battery').hidden=!ev;T.$('#f-years').hidden=ev;
@@ -57,18 +57,18 @@
     var y=+v.cy||now;
     if(!ev&&(v.year<1950||v.year>y)){T.$('#bt').hidden=true;T.show({cap:'Перевірте рік випуску',total:'–',rows:[],note:'Рік випуску має бути не пізніший за рік розмитнення.'});return}
     if(bm){budget(v,y,ev);return}
-    var r=pay(v,y),note='';
+    var w=mix(v,{cost:v.cost+v.ship}),r=pay(w,y),note='',sh=v.ship>0; // доставка входить у митну вартість
     if(!ev&&y===now){
-      var n=pay(v,now+1).sum-r.sum;
+      var n=pay(w,now+1).sum-r.sum;
       if(Math.abs(n)>=1)note='Якщо оформити у '+(now+1)+' році, вийде на <b>'+T.uah(Math.abs(n))+(n>0?' дорожче':' дешевше')+'</b>.';
     }
     note+=(note?'<br>':'')+rateNote(v);
     T.show({cap:'Усі платежі',total:T.uah(r.sum),note:note,rows:[
-      ['Мито',T.uah(r.duty),r.duty?'10% від ціни':'0%'],
+      ['Мито',T.uah(r.duty),r.duty?(sh?'10% від ціни й доставки':'10% від ціни'):'0%'],
       ['Акциз',T.uah(r.ex),ev?T.fmt(v.battery,1)+' кВт·год × 1 €':r.base+' € × '+T.fmt(v.volume/1000,2)+' л × '+r.k],
-      ['ПДВ',T.uah(r.vat),'20% від ціни, мита й акцизу'],
+      ['ПДВ',T.uah(r.vat),sh?'20% від ціни, доставки, мита й акцизу':'20% від ціни, мита й акцизу'],
       ['Пенсійний збір',T.uah(r.pen),ev?'Електромобілі звільнені':T.fmt(r.rate*100)+'% при реєстрації'],
-      ['Авто з платежами',T.uah(r.cost+r.sum)]
+      [sh?'Авто з доставкою й платежами':'Авто з платежами',T.uah(r.cost+r.sum)]
     ]});
   }
   var run=T.form(calc);
