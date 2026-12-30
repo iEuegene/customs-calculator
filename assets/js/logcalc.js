@@ -1,22 +1,20 @@
 // Розрахунок журналу заправок. Окремо від сторінки, щоб перевіряти тестом: node _src/test-log.mjs
 (function(g){
   function sort(a){return a.slice().sort(function(x,y){return x.date<y.date?-1:x.date>y.date?1:x.odo-y.odo})}
-  // Повний бак не потрібен. Витрачене = залите + різниця рівнів × об'єм бака. Рівень людина дає за стрілкою (похибка 1/8 бака) або в літрах (3 л),
+  // Повний бак не потрібен. Витрачене = залите + різниця рівнів × об'єм бака. Рівень людина дає за стрілкою (похибка 1/8 бака), у літрах (3 л) або не дає зовсім: тоді беремо пів бака ± чверть,
   // тому на коротких відрізках цифра груба, а в сумі за багато кілометрів похибка лишається тільки на краях.
-  var LVL=[.25,.5,.75,1],READY=1,WINDOW=1500;
-  function has(e){return e.left||e.lvl}
-  function inTank(e,tank){return e.left||e.lvl*tank}
-  function miss(e,tank){return e.left?3:e.lvl===1?0:tank/8}
+  var LVL=[.25,.5,.75,1],READY=1.5,FINE=1,WINDOW=1500;
+  function inTank(e,tank){return e.left||(e.lvl||.5)*tank}
+  function miss(e,tank){return e.left?3:e.lvl===1?0:e.lvl?tank/8:tank/4}
   function err(a,b,km){return Math.max(a,b)/km*100}
   function calc(items,tank){
     var from=null,sum=0,iv=[];
     sort(items).forEach(function(e){
       if(e.missed){from=null;sum=0}
-      if(from===null){if(has(e)){from=e;sum=0}return}
-      sum+=e.litres;
-      if(!has(e))return;
+      if(from===null){from=e;return}
+      sum=e.litres;
       var km=e.odo-from.odo,l=sum+inTank(from,tank)-inTank(e,tank),use=l/km*100,a=miss(from,tank),b=miss(e,tank),er=err(a,b,km),slack=er*2;
-      iv.push({id:e.id,km:km,litres:l,use:use,a:a,b:b,fine:er<=READY,odd:!e.ok&&(use+slack<2||use-slack>30)});
+      iv.push({id:e.id,km:km,litres:l,use:use,a:a,b:b,fine:er<=FINE,odd:!e.ok&&(use+slack<2||use-slack>30)});
       from=e;sum=0;
     });
     var good=iv.filter(function(x){return !x.odd});
