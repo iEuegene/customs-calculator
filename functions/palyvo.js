@@ -12,8 +12,10 @@ export function render(data) {
     const v = nets.map(n => n[k]).filter(x => x > 0);
     return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
   };
+  // Той самий текст складає assets/js/prices.js, міняти треба обидва.
+  const uah = k => avg(k).toFixed(2).replace('.', ',') + ' грн';
   return {
-    updated: `Оновлено ${data.updated}. Мереж у таблиці: ${nets.length}.`,
+    updated: `Середня ціна А-95 на ${data.updated}: ${uah('a95')} за літр, дизеля ${uah('dt')}, газу ${uah('lpg')}. Мереж у таблиці: ${nets.length}.`,
     rows: `<tr class="hit"><td>Середня по мережах</td>${KEYS.map(k => cell(avg(k))).join('')}</tr>` +
       nets.map(n => `<tr><td>${esc(n.name)}</td>${KEYS.map(k => cell(n[k])).join('')}</tr>`).join('')
   };

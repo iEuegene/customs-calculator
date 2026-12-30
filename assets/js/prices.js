@@ -9,7 +9,8 @@
   T.fuel().then(function(f){
     if(!f.live){T.$('#updated').textContent='Не вдалося отримати ціни. Оновіть сторінку за кілька хвилин.';T.$('#rows').innerHTML='';return}
     D=f.networks;A=f;var v=D.map(function(n){return n.a96}).filter(Boolean);A.a96=v.reduce(function(a,b){return a+b},0)/v.length;
-    T.$('#updated').textContent='Оновлено '+f.updated+'. Мереж у таблиці: '+D.length+'.';draw();
+    function u(k){return A[k].toFixed(2).replace('.',',')+' грн'}
+    T.$('#updated').textContent='Середня ціна А-95 на '+f.updated+': '+u('a95')+' за літр, дизеля '+u('dt')+', газу '+u('lpg')+'. Мереж у таблиці: '+D.length+'.';draw();
     q.addEventListener('input',draw);s.addEventListener('change',draw);
   });
 })();
