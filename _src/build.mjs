@@ -9,7 +9,9 @@ const lmFile=root+'_src/lastmod.json',lm=fs.existsSync(lmFile)?JSON.parse(fs.rea
 for(const p of pages){if(p.noindex)continue;const k=p.slug||'index',h=crypto.createHash('md5').update([p.title,p.desc,p.h1,p.lead,p.form,p.body,p.under,p.text].join('|')).digest('hex').slice(0,10);if(!lm[k]||lm[k].h!==h)lm[k]={h,d:TODAY}}
 fs.writeFileSync(lmFile,JSON.stringify(lm,null,1)+'\n');
 const mod=p=>lm[p.slug||'index'].d,DATE=Object.values(lm).map(x=>x.d).sort().pop();
-const v=f=>'/'+f+'?v='+crypto.createHash('md5').update(fs.readFileSync(root+f)).digest('hex').slice(0,8);
+// SALT міняємо, коли за старою адресою в кешах застряг не той файл.
+const SALT='2';
+const v=f=>'/'+f+'?v='+crypto.createHash('md5').update(SALT).update(fs.readFileSync(root+f)).digest('hex').slice(0,8);
 const tools=pages.filter(p=>p.group);
 const GROUPS=['Купівля й оформлення','Паливо і поїздки','Шини, акумулятор, одиниці'];
 const href=p=>p.slug?'/'+p.slug:'/';
