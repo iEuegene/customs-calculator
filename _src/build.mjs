@@ -69,7 +69,7 @@ ${mini?`<a class="mini${p.sign==='go'?' go':''}" href="#result"><span></span><b>
 // Тут люди йдуть платити чи записуватись на офіційний сайт, тому розрахунок лишаємо відкритим.
 const NEWTAB=['vinietky','pereoformlennia-avto'];
 const tabs=(p,h)=>NEWTAB.includes(p.slug)?h.replace(/<a href="(https?:\/\/[^"]+)" rel="noopener">/g,'<a href="$1" target="_blank" rel="noopener" title="Відкриється в новій вкладці">'):h;
-for(const p of pages){const h=tabs(p,html(p));if(/[—«»]/.test(h))throw new Error('Заборонений символ: '+p.slug+' '+h.match(/.{30}[—«»].{30}/)?.[0]);fs.writeFileSync(root+(p.file||p.slug||'index')+'.html',h)}
+for(const p of pages){const h=tabs(p,html(p));if(/[—«»]/.test(h))throw new Error('Заборонений символ: '+p.slug+' '+h.match(/.{30}[—«»].{30}/)?.[0]);if(/\$\{/.test(h))throw new Error('Непідставлена змінна: '+p.slug+' '+h.match(/.{30}\$\{.{30}/)?.[0]);fs.writeFileSync(root+(p.file||p.slug||'index')+'.html',h)}
 fs.writeFileSync(root+'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.filter(p=>!p.noindex&&!p.nomap).map(p=>`  <url><loc>${SITE+p.slug}</loc><lastmod>${mod(p)}</lastmod></url>`).join('\n')+'\n</urlset>\n');
 // llms.txt за специфікацією v2.1: https://llmstxt.org/
 const item=p=>`- [${p.name||p.h1}](${SITE+p.slug}): ${p.desc}`;

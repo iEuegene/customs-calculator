@@ -29,7 +29,9 @@ User-agent: AwarioSmartBot
 User-agent: AwarioRssBot
 Disallow: /
 
+# Службова сторінка Cloudflare, на яку він переписує посилання на пошту.
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/l/
 
 Sitemap: https://rozmytnennya.com.ua/sitemap.xml
