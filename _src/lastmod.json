@@ -4,7 +4,7 @@
   "d": "2026-12-30"
  },
  "rozmytnennia-avto": {
-  "h": "efaff4fb43",
+  "h": "44be323532",
   "d": "2026-12-30"
  },
  "rozmytnennia-elektromobilia": {
@@ -12,11 +12,11 @@
   "d": "2026-12-30"
  },
  "pereoformlennia-avto": {
-  "h": "942033647e",
+  "h": "520f5d0e5a",
   "d": "2026-12-30"
  },
  "zariadka-elektromobilia": {
-  "h": "eb061e4bd9",
+  "h": "4a20efbd27",
   "d": "2026-12-30"
  },
  "palyvo": {
@@ -44,11 +44,11 @@
   "d": "2026-12-30"
  },
  "indeksy-shyn": {
-  "h": "ef200e0b92",
+  "h": "8b0af06674",
   "d": "2026-12-30"
  },
  "zariadka-akumuliatora": {
-  "h": "dd2e3dcc83",
+  "h": "25ee9bd20f",
   "d": "2026-12-30"
  },
  "myli-v-kilometry": {
@@ -60,7 +60,7 @@
   "d": "2026-12-30"
  },
  "pro-sait": {
-  "h": "e91e207d7b",
+  "h": "c37a72f608",
   "d": "2026-12-30"
  },
  "terms": {
