@@ -1,5 +1,5 @@
 (function(){
-  var KEY='fuel_log_v1',TK='fuel_tank',F=null,prev=null,mine=T.auto('use'),items=load(),tanks=loadTank(),edit=null,cur=null;
+  var KEY='fuel_log_v1',TK='fuel_tank',F=null,prev=null,mine=T.auto('use'),items=load(),tanks=loadTank(),edit=null,cur=null,inLitres=false;
   var $=T.$,q=new URLSearchParams(location.search);
   function load(){try{return (JSON.parse(localStorage.getItem(KEY))||[]).map(LOG.clean).filter(Boolean)}catch(e){return []}}
   function loadTank(){try{return JSON.parse(localStorage.getItem(TK))||{}}catch(e){return {}}}
@@ -38,7 +38,7 @@
     $('#lg-rows').innerHTML=a.slice().reverse().map(function(e){
       var x=by[e.id];
 var odd=x&&x.odd;
-      return '<tr'+(odd?' class="nb"':'')+'><td>'+day(e.date)+'<span class="lks"><button type="button" class="lk" data-edit="'+e.id+'" aria-label="Змінити запис '+day(e.date)+'">Змінити</button><button type="button" class="lk" data-rm="'+e.id+'" aria-label="Видалити запис '+day(e.date)+'">Видалити</button></span></td><td class="n">'+T.fmt(e.odo)+'</td><td class="n">'+T.fmt(e.litres,2)+(e.lvl===1?'':'<small>'+(e.lvl?'у баку '+LV[e.lvl]:'долив')+'</small>')+'</td><td class="n">'+(x&&(x.fine||x.odd)?'<b>'+T.fmt(x.use,1)+'</b>':'–')+'</td></tr>'+(odd?'<tr><td colspan="4" class="odd">Цифра незвична, перевірте пробіг і літри. <button type="button" class="lk" data-ok="'+e.id+'">Усе правильно</button></td></tr>':'');
+      return '<tr'+(odd?' class="nb"':'')+'><td>'+day(e.date)+'<span class="lks"><button type="button" class="lk" data-edit="'+e.id+'" aria-label="Змінити запис '+day(e.date)+'">Змінити</button><button type="button" class="lk" data-rm="'+e.id+'" aria-label="Видалити запис '+day(e.date)+'">Видалити</button></span></td><td class="n">'+T.fmt(e.odo)+'</td><td class="n">'+T.fmt(e.litres,2)+(e.lvl===1?'':'<small>'+(e.left?'у баку '+T.fmt(e.left,1)+' л':e.lvl?'у баку '+LV[e.lvl]:'долив')+'</small>')+'</td><td class="n">'+(x&&(x.fine||x.odd)?'<b>'+T.fmt(x.use,1)+'</b>':'–')+'</td></tr>'+(odd?'<tr><td colspan="4" class="odd">Цифра незвична, перевірте пробіг і літри. <button type="button" class="lk" data-ok="'+e.id+'">Усе правильно</button></td></tr>':'');
     }).join('');
     if(g.use===null){
       T.show(a.length?{cap:'Витрата на 100 км',total:'–',note:c.iv.length?'Цифра вийшла незвична. Перевірте пробіг і літри в таблиці нижче або підтвердьте, що все правильно.':'Запис збережено. Після наступної заправки тут буде перша цифра.'}
@@ -48,7 +48,7 @@ var odd=x&&x.odd;
     var note='Ця витрата вже стоїть у калькуляторах поїздки'+(cur==='a95'||cur==='a92'?', <a href="/vidstan-mizh-mistamy" style="color:inherit">відстаней</a> і <a href="/zariadka-elektromobilia" style="color:inherit">зарядки</a>.':' і <a href="/vidstan-mizh-mistamy" style="color:inherit">відстаней</a>.'),m=T.mine();
     if(!m||m.src!=='log'||m.fuel!==cur)note='';
     if(c.diff!==null&&Math.abs(c.diff)>=.1)note='Останній відрізок на <b>'+T.fmt(Math.abs(c.diff)*100)+'%</b> '+(c.diff>0?'більше':'менше')+' за попередню середню '+T.fmt(c.was,1)+' л.'+(c.diff>0?' Взимку і в місті так буває.':'')+(note?' '+note:'');
-    if(!g.ready)note=g.err>1?'Поки що приблизно: стрілка в баку неточна. Ще '+T.fmt(g.left)+' км, і цифра стане в інші калькулятори.':'';
+    if(!g.ready)note=g.err>1?'Поки що приблизно: рівень у баку точно не видно. Ще '+T.fmt(g.left)+' км, і цифра стане в інші калькулятори.':'';
     var rows=[];
     if(g.err>=.1)rows.push(['Точність','±'+T.fmt(g.err,1)+' л','Що довший журнал, то точніше']);
     if(c.last&&g.n>1)rows.push(['Останній відрізок',T.fmt(c.last.use,1)+' л','За '+T.fmt(c.last.km)+' км']);
@@ -68,19 +68,28 @@ var odd=x&&x.odd;
   function fail(t,el){var e=$('#l-err');e.textContent=t;e.hidden=!t;if(el)el.focus()}
   function blank(e){
     edit=e?e.id:null;fail('');
-    var p=LOG.sort(cur?own():items).pop();T.set('lv',(e||p||{}).lvl||1);
+    var p=e||LOG.sort(cur?own():items).pop()||{};T.set('lv',p.lvl||1);unit(!!p.left);$('#l-left').value=e&&e.left?String(e.left).replace('.',','):'';
     $('#l-date').value=e?e.date:today();$('#l-date').max=today();$('#l-odo').value=e?e.odo:'';$('#l-litres').value=e?String(e.litres).replace('.',','):'';
     $('#l-missed').checked=e?e.missed:false;
     $('#l-add').textContent=e?'Зберегти зміни':'Додати заправку';$('#l-cancel').hidden=!e;
+  }
+  // Рівень після заправки: за стрілкою або в літрах. Форма пам'ятає, як вписували востаннє.
+  function unit(on){
+    inLitres=on;$('#f-left').hidden=!on;$('#f-tank').hidden=$('#f-lv').hidden=on;
+    $('#l-unit').textContent=on?'Вказати за стрілкою':'Вказати в літрах';
+    $('#l-unit-h').textContent=on?'Скільки літрів у баку після заправки, приблизно. Повний бак не потрібен.':'Приблизно, за стрілкою. Повний бак не потрібен, доливайте як зручно.';
   }
   function add(){
     var d=$('#l-date'),o=$('#l-odo'),l=$('#l-litres'),odo=Math.round(T.toNum(o.value)),li=T.toNum(l.value);
     if(!d.value||d.value>today())return fail('Вкажіть дату, не пізнішу за сьогодні.',d);
     if(!(odo>0&&odo<1e7))return fail('Впишіть пробіг з одометра, у кілометрах.',o);
     if(!(li>=1&&li<=200))return fail('Літрів має бути від 1 до 200.',l);
-    var lv=+$('[name=lv]:checked').value;
-    if(li>lv*tank()*1.15)return fail('Не сходиться: у баку на '+tank()+' л після заправки '+(lv===1?'повний бак':LV[lv])+', а залито '+T.fmt(li,1)+' л. Перевірте рівень або об\'єм бака.',l);
-    var e=LOG.clean({id:edit||'',date:d.value,odo:odo,litres:li,lvl:lv,missed:$('#l-missed').checked,fuel:cur}),bad=LOG.check(e,own());
+    var lv=+$('[name=lv]:checked').value,lf=inLitres?T.toNum($('#l-left').value):null;
+    if(inLitres){
+      if(!(lf>=1&&lf<=200))return fail('Впишіть, скільки літрів стало в баку після заправки.',$('#l-left'));
+      if(lf<li*.95)return fail('Не сходиться: залито '+T.fmt(li,1)+' л, а в баку після цього лише '+T.fmt(lf,1)+' л.',$('#l-left'));
+    }else if(li>lv*tank()*1.15)return fail('Не сходиться: у баку на '+tank()+' л після заправки '+(lv===1?'повний бак':LV[lv])+', а залито '+T.fmt(li,1)+' л. Перевірте рівень або об\'єм бака.',l);
+    var e=LOG.clean({id:edit||'',date:d.value,odo:odo,litres:li,lvl:inLitres?null:lv,left:lf,missed:$('#l-missed').checked,fuel:cur}),bad=LOG.check(e,own());
     if(bad)return fail(bad,o);
     items=items.filter(function(x){return x.id!==e.id}).concat(e);
     if(!edit){var n=items.length;count('log_first');if(n>=2)count('log_second');if(n>=5)count('log_fifth')}
@@ -98,6 +107,7 @@ var odd=x&&x.odd;
   document.addEventListener('click',function(e){var a=e.target.closest('a[href$="#zhurnal"]');if(a&&location.hash==='#zhurnal'&&a.pathname===location.pathname){e.preventDefault();toLog()}});
   $('#calc').addEventListener('submit',function(){if(!$('#f-log').hidden)add()});
   $('#l-tank').addEventListener('change',function(){var t=Math.round(T.toNum(this.value));if(t>=10&&t<=200){tanks[cur]=t;keepTank();fail('')}else fail('Об\'єм бака має бути від 10 до 200 л.');this.value=tank();if(own().length)changed()});
+  $('#l-unit').addEventListener('click',function(){unit(!inLitres);fail('')});
   $('#l-cancel').addEventListener('click',function(){blank();run()});
   $('#save').addEventListener('click',function(){
     var v=T.read($('#calc')),u=r1(v.litres/v.km*100);

@@ -15,6 +15,13 @@ c=C(half);assert.equal(r(c.avg.use),8);assert.equal(r(C(half,70).avg.use),8);ass
 c=C(half.slice(0,2));assert.equal(r(c.avg.use),8);assert.ok(!c.avg.ready);assert.equal(c.avg.left,375);
 // рівні різні: 3/4 -> 1/2 при баку 50 л це ще 12,5 л витрачених
 c=C([e('2027-01-01',1000,20,.75),e('2027-01-08',1700,43.5,.5)]);assert.equal(r(c.avg.use),8);assert.ok(c.avg.ready);
+// рівень у літрах: об'єм бака не потрібен, точність краща
+const lit=[e('2027-01-01',1000,20,null,{left:30}),e('2027-01-08',1400,27,null,{left:25})];
+c=C(lit);assert.equal(r(c.avg.use),8);assert.equal(C(lit,80).avg.use,c.avg.use);assert.equal(c.avg.err,.75);assert.ok(c.avg.ready);
+assert.equal(C([lit[0],{...lit[1],odo:1200}]).avg.left,100);
+// змішано: спершу стрілка, потім літри
+c=C([e('2027-01-01',1000,20,.5),e('2027-01-09',1700,51,null,{left:20})]);assert.equal(r(c.avg.use),8);assert.equal(r(c.avg.err),.9);
+assert.equal(L.clean({...lit[0],lvl:.5}).lvl,null);assert.equal(L.clean({...lit[0],left:'<b>',lvl:.5}).left,null);
 // помилка стрілки посередині на середню не впливає
 c=C([half[0],{...half[1],lvl:.75},half[2],half[3]]);assert.equal(r(c.avg.use),8);
 // короткий долив після 60 км не ламає рахунок і не лякає людину
