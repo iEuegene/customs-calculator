@@ -90,7 +90,7 @@ export const pages=[
 <li>Акциз на пальне додає приблизно 1,7 грн до літра бензину і 2,2 грн до дизеля. Що зараз на стелах, видно в <a href="/palyvo">таблиці цін по мережах</a>.</li>
 <li>Угорщина й Австрія підняли ціни на <a href="/vinietky">віньєтки</a>.</li></ul>
 <h2>Звідки беруться цифри</h2>
-<p>Курси дає Національний банк, ціни на пальне Мінфін, камери патрульна поліція, а формули взяті з Податкового кодексу. Джерело і дату перевірки вказано біля кожного інструмента, повний перелік зібрано на сторінці <a href="/pro-sait">про сайт</a>.</p>`},
+<p>Курси дає Національний банк, ціни на пальне портал Minfin.com.ua, камери патрульна поліція, а формули взяті з Податкового кодексу. Джерело і дату перевірки вказано біля кожного інструмента, повний перелік зібрано на сторінці <a href="/pro-sait">про сайт</a>.</p>`},
 
 {slug:'rozmytnennia-avto',group:G1,icon:'calculator',name:'Розмитнення авто',nav:'Розмитнення',short:'Мито, акциз, ПДВ і пенсійний збір',
  title:'Калькулятор розмитнення авто 2027 – мито, акциз, ПДВ, пенсійний збір',
@@ -225,12 +225,12 @@ ${faq([['Чи потрібне заземлення для зарядки еле
  body:`<section class="fc" id="fc" aria-labelledby="fc-h"><h2 id="fc-h">Графік цін на пальне</h2>
 <div class="fc-r" role="group" aria-label="Період">${[['30','Місяць'],['91','3 міс.'],['365','Рік'],['1826','5 років'],['0','З 2015']].map(([v,t])=>`<button type="button" data-d="${v}" aria-pressed="${v==='365'}">${t}</button>`).join('')}</div>
 <div class="fc-k" role="group" aria-label="Пальне на графіку"></div><div class="fc-p"></div>
-<p class="hint">Середня ціна по Україні, грн за літр. Джерело: <a href="https://index.minfin.com.ua/ua/markets/fuel/" rel="noopener">Мінфін</a> за даними Консалтингової групи А-95.</p></section>
+<p class="hint">Середня ціна по Україні, грн за літр. Джерело: <a href="https://index.minfin.com.ua/ua/markets/fuel/" rel="noopener">портал Minfin.com.ua</a> за даними Консалтингової групи А-95.</p></section>
 <div class="bar" style="max-width:46rem;grid-template-columns:1fr 1fr"><div><label class="vh" for="q">Мережа АЗС</label><input type="text" id="q" placeholder="Назва мережі"></div><div><label class="vh" for="s">Сортувати за</label><select id="s"><option value="a95">Найдешевший А-95</option><option value="a96">Найдешевший А-95+</option><option value="a92">Найдешевший А-92</option><option value="dt">Найдешевший дизель</option><option value="lpg">Найдешевший газ</option></select></div></div>
 <div class="tw" style="max-width:46rem"><table><thead><tr><th>Мережа</th><th class="n">А-95+</th><th class="n">А-95</th><th class="n">А-92</th><th class="n">Дизель</th><th class="n">Газ</th></tr></thead><tbody id="rows">${'<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(37)}</tbody></table></div>
-<p class="under">Ціни в гривнях за літр. Джерело: <a href="https://index.minfin.com.ua/ua/markets/fuel/tm/" rel="noopener">Мінфін</a> за даними Консалтингової групи А-95. На конкретній АЗС ціна може відрізнятись.</p>`,
+<p class="under">Ціни в гривнях за літр. Джерело: <a href="https://index.minfin.com.ua/ua/markets/fuel/tm/" rel="noopener">портал Minfin.com.ua</a> за даними Консалтингової групи А-95. На конкретній АЗС ціна може відрізнятись.</p>`,
  text:`<div id="years" hidden><h2>Скільки коштувало пальне за роками</h2>
-<p>Середня ціна літра за рік у гривнях, порахована з щоденних даних Мінфіну.</p>
+<p>Середня ціна літра за рік у гривнях, порахована з щоденних даних порталу Minfin.com.ua.</p>
 <div class="tw"><table><thead><tr><th>Рік</th><th class="n">А-95</th><th class="n">А-92</th><th class="n">Дизель</th><th class="n">Газ</th></tr></thead><tbody id="yrows"></tbody></table></div></div>
 <h2>Чому дорожчає пальне</h2>
 <p>Україна імпортує майже все пальне, тому ціну на стелі рухають котирування нафти в Європі, курс євро і податки. Акциз зростає щороку за законом № 3878-IX, наступний крок 1 січня 2027 року.</p>
@@ -433,7 +433,7 @@ ${faq([['Що означає MPGe в електромобілів?','Умовн�
  text:`<h2>Звідки дані</h2>
 ${table(['Що','Джерело','Оновлення'],[
  ['Курси валют','<a href="https://bank.gov.ua/" rel="noopener">Національний банк України</a>','щодня'],
- ['Ціни на пальне','<a href="https://index.minfin.com.ua/ua/markets/fuel/tm/" rel="noopener">Мінфін</a>, Консалтингова група А-95. Історія цін з червня 2015 року','щодня'],
+ ['Ціни на пальне','<a href="https://index.minfin.com.ua/ua/markets/fuel/tm/" rel="noopener">портал Minfin.com.ua</a>, Консалтингова група А-95. Історія цін з червня 2015 року','щодня'],
  ['Камери швидкості','<a href="https://patrolpolice.gov.ua/automatic_fixation/informatsiya-pro-vstanovleni-kaf/" rel="noopener">Патрульна поліція</a>','щодня'],
  ['Відстані між містами','<a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>, маршрути OSRM','грудень 2026'],
  ['Акциз і ПДВ','<a href="'+TAX+'" rel="noopener">Податковий кодекс України</a>, підпункт 215.3.5-1','після змін у законі'],
