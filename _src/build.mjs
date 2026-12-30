@@ -15,11 +15,18 @@ const GROUPS=['Купівля й оформлення','Паливо і поїз
 const href=p=>p.slug?'/'+p.slug:'/';
 const list=cur=>`<div class="groups">${GROUPS.map(g=>`<div><h3>${g}</h3><ul>${tools.filter(p=>p.group===g).map(p=>`<li><a href="${href(p)}"${p===cur?' aria-current="page"':''}>${icon(p.icon)}<span><b>${p.name}</b><small>${p.short}</small></span></a></li>`).join('')}</ul></div>`).join('')}</div>`;
 const nav=['rozmytnennia-avto','palyvo','vidstan-mizh-mistamy','kamery-shvydkosti','shynnyi-kalkuliator'].map(s=>pages.find(p=>p.slug===s));
+const AUTHOR={'@type':'Person','@id':SITE+'pro-sait#yevhen',name:'Євген',jobTitle:'Веб-розробник',url:SITE+'pro-sait'};
+// Ціни на пальне і камери оновлюються щодня, у них своя дата в даних.
+const dated=p=>!!p.group&&!['palyvo','kamery-shvydkosti'].includes(p.slug);
+const dateUa=d=>new Date(d+'T12:00:00Z').toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).replace(' р.',' року');
 function html(p){
   const url=SITE+p.slug,mini=!!p.sign;
-  const ld=[{'@context':'https://schema.org','@type':'WebSite',name:'Розмитнення.calc',url:SITE}];
-  if(p.group)ld.push({'@context':'https://schema.org','@type':'WebApplication',name:p.h1,url,inLanguage:'uk',applicationCategory:'UtilitiesApplication',operatingSystem:'Web',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'UAH'}});
-  if(p.slug)ld.push({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Розмитнення.calc',item:SITE},{'@type':'ListItem',position:2,name:p.name||p.h1,item:url}]});
+  const C={'@context':'https://schema.org'},ld=[];
+  if(!p.slug)ld.push({...C,'@type':'WebSite','@id':SITE+'#website',name:'Розмитнення.calc',url:SITE,inLanguage:'uk',publisher:{'@id':SITE+'#org'}});
+  if(!p.slug||p.slug==='pro-sait')ld.push({...C,'@type':'Organization','@id':SITE+'#org',name:'Розмитнення.calc',url:SITE,logo:SITE+'icon-512.png',email:'info@rozmytnennya.com.ua',founder:AUTHOR});
+  if(p.slug==='pro-sait')ld.push({...C,'@type':'AboutPage',url,name:p.h1,inLanguage:'uk',dateModified:mod(p),mainEntity:{'@id':SITE+'#org'}});
+  if(p.group)ld.push({'@context':'https://schema.org','@type':'WebApplication',name:p.h1,url,inLanguage:'uk',applicationCategory:'UtilitiesApplication',operatingSystem:'Web',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'UAH'},author:AUTHOR,...(dated(p)?{dateModified:mod(p)}:{})});
+  if(p.slug)ld.push({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Головна',item:SITE},{'@type':'ListItem',position:2,name:p.name||p.h1,item:url}]});
   return `<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -49,7 +56,7 @@ ${p.noindex?'<meta name="robots" content="noindex, follow">':`<link rel="canonic
 ${p.form?`<div class="tool"><form id="calc" autocomplete="off">${p.form}</form>
 <div class="stick"><section class="sign${p.sign==='go'?' go':''}" id="result" aria-live="polite" aria-label="Результат"${p.mh?` style="--mh:${p.mh}px"`:''}><div><p class="cap">${p.cap||'Результат'}</p><p class="total">…</p><dl></dl><p class="note"></p><div class="acts"><button type="button" data-act="share">${icon('share-2')}<span>Поділитись</span></button><button type="button" data-act="print">${icon('printer')}<span>PDF</span></button></div></div></section>${p.under?`<p class="under">${p.under}</p>`:''}</div></div>`:''}
 ${p.body||''}
-<div class="txt">${p.text||''}</div>
+<div class="txt">${p.text||''}${p.group||p.slug==='pro-sait'?`<p class="hint" style="margin-top:20px">${[dated(p)||!p.group?`Сторінку оновлено ${dateUa(mod(p))}.`:'',p.group?'Автор: <a href="/pro-sait">Євген</a>.':''].filter(Boolean).join(' ')}</p>`:''}</div>
 </div>
 ${p.home?'':`<section class="all" style="${p.noindex?'margin-top:20px':''}"><div class="wrap"><h2>Усі інструменти для водія</h2>${list(p)}</div></section>`}
 </main>
