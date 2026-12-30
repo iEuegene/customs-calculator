@@ -174,7 +174,7 @@ ${faq([['Чи потрібне заземлення для зарядки еле
  title:'Ціни на пальне сьогодні – бензин, дизель, газ на АЗС України',
  desc:'Ціни на А-95, А-92, дизель і автогаз у мережах ОККО, WOG, SOCAR, УКРНАФТА та інших. Щоденне оновлення і графік цін з 2015 року.',
  h1:'Ціни на пальне сьогодні',lead:'<span id="updated">Завантажуємо свіжі ціни</span>',js:['assets/js/prices.js','assets/js/fuelchart.js'],
- body:`<section class="fc" id="fc" aria-labelledby="fc-h" hidden><h2 id="fc-h">Графік цін на пальне</h2>
+ body:`<section class="fc" id="fc" aria-labelledby="fc-h"><h2 id="fc-h">Графік цін на пальне</h2>
 <div class="fc-r" role="group" aria-label="Період">${[['30','Місяць'],['91','3 міс.'],['365','Рік'],['1826','5 років'],['0','З 2015']].map(([v,t])=>`<button type="button" data-d="${v}" aria-pressed="${v==='365'}">${t}</button>`).join('')}</div>
 <div class="fc-k" role="group" aria-label="Пальне на графіку"></div><div class="fc-p"></div>
 <p class="hint">Середня ціна по Україні, грн за літр. Джерело: <a href="https://index.minfin.com.ua/ua/markets/fuel/" rel="noopener">Мінфін</a> за даними Консалтингової групи А-95.</p></section>

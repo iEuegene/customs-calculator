@@ -51,8 +51,8 @@
   }
   T.json('/api/fuel-history').then(function(j){
     D=j.days.map(function(r){return [Date.parse(r[0]+'T00:00:00Z')].concat(r.slice(1))});
-    if(D.length<30)return;
-    box.hidden=false;draw();
+    if(D.length<30)throw 0;
+    draw();
     P.addEventListener('pointermove',near);P.addEventListener('pointerdown',near);P.addEventListener('pointerleave',function(){point(-1)});
     P.addEventListener('keydown',function(e){var s=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(s){e.preventDefault();point(Math.max(0,Math.min(V.length-1,cur<0?V.length-1:cur+s)))}else if(e.key==='Escape')point(-1)});
     P.addEventListener('focusout',function(){point(-1)});
@@ -62,5 +62,5 @@
       else{var k=b.dataset.k,n=S.filter(function(s){return on[s[0]]}).length;if(on[k]&&n===1)return;on[k]=on[k]?0:1;draw();T.$('[data-k="'+k+'"]',K).focus()}
     });
     var w=P.clientWidth;addEventListener('resize',function(){if(P.clientWidth!==w){w=P.clientWidth;draw()}});
-  }).catch(function(){});
+  }).catch(function(){box.hidden=true});
 })();

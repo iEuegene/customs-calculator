@@ -196,7 +196,7 @@ footer a{color:var(--muted)}
 .fc-k i,.tip i{width:12px;height:12px;border-radius:3px;display:block}
 .fc-k b{grid-column:1/-1;font:700 21px/1.15 var(--head);font-variant-numeric:tabular-nums}
 .fc-k small{grid-column:1/-1;color:var(--muted);font-size:13px;white-space:nowrap}
-.fc-p{position:relative;touch-action:pan-y;min-height:250px}
+.fc-k{min-height:84px}.fc-p{position:relative;touch-action:pan-y;min-height:300px}
 .fc-p svg{display:block}
 .fc-p text{font:12.5px var(--body);fill:var(--muted)}
 .fc-p path{fill:none;stroke-width:2;stroke-linejoin:round}
@@ -205,4 +205,4 @@ footer a{color:var(--muted)}
 .tip{position:absolute;top:6px;background:var(--ink);color:#fff;border-radius:8px;padding:8px 11px;font-size:14px;line-height:1.5;pointer-events:none;min-width:128px}
 .tip span{display:flex;align-items:center;gap:7px}
 .tip em{font-style:normal;margin-left:auto;padding-left:12px;font-variant-numeric:tabular-nums}
-@media(max-width:560px){.fc{padding:15px 13px}.fc-k{grid-template-columns:1fr 1fr}.fc-r{display:grid;grid-template-columns:repeat(5,auto)}.fc-r button{padding:0 4px;font-size:14px}}
+@media(max-width:560px){.fc{padding:15px 13px}.fc-k{min-height:174px}.fc-p{min-height:250px}.fc-k{grid-template-columns:1fr 1fr}.fc-r{display:grid;grid-template-columns:repeat(5,auto)}.fc-r button{padding:0 4px;font-size:14px}}
