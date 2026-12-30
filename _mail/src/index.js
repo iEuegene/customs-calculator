@@ -3,6 +3,7 @@ import PostalMime from 'postal-mime';
 
 const YEAR = 365 * 24 * 3600;
 const NAME = 'Розмитнення.calc';
+const WARN = '[Можлива підробка] ';
 const low = s => String(s || '').trim().toLowerCase();
 const reSubj = s => (/^(re|відп|ha)\s*:/i.test(s) ? s : 'Re: ' + s);
 
@@ -39,17 +40,18 @@ async function inbound(message, env, raw) {
   const to = low(replyTo.address || message.from);
   const from = low((mail.from && mail.from.address) || message.from);
   const name = (mail.from && mail.from.name) || from;
-  const subject = mail.subject || '(без теми)';
+  const subject = mail.subject || '(без теми)', check = dmarc(mail);
   const t = token();
   await env.THREADS.put(t, JSON.stringify({ to, subject, id: mail.messageId || '', refs: mail.references || '' }), { expirationTtl: YEAR });
 
   const head = `Від: ${name} <${from}>` + (to !== from ? `\nВідповідь піде на: ${to}` : '') +
-    (dmarc(mail) === 'fail' ? '\nУвага: адреса відправника може бути підробленою (DMARC fail).' : '');
+    (check === 'pass' ? '' : check === 'fail' ? '\nУвага: адреса відправника може бути підробленою (DMARC fail).' : '\nВідправника не підтверджено: перевірка DMARC не пройдена або її немає.');
   await env.EMAIL.send({
     to: env.OWNER,
     from: { email: env.INFO, name: `${name} через сайт`.replace(/["<>\r\n]/g, '') },
     replyTo: `r-${t}@${env.INFO.split('@')[1]}`,
-    subject,
+    // У темі попередження не сховати стилями самого листа.
+    subject: (check === 'fail' ? WARN : '') + subject,
     text: `${head}\n\n${mail.text || (mail.html ? 'Лист у форматі HTML.' : '')}`,
     ...(mail.html ? { html: `<p style="color:#666">${escHtml(head).replace(/\n/g, '<br>')}</p>${mail.html}` } : {}),
     attachments: (mail.attachments || []).map((a, i) => ({
@@ -84,7 +86,7 @@ async function outbound(message, env, raw, t) {
     headers: { 'api-key': env.BREVO_KEY, 'content-type': 'application/json', accept: 'application/json' },
     body: JSON.stringify({
       sender: { email: env.INFO, name: NAME }, to: [{ email: th.to }], replyTo: { email: env.INFO, name: NAME },
-      subject: mail.subject || reSubj(th.subject),
+      subject: (mail.subject || '').replace(WARN, '') || reSubj(th.subject),
       ...(html ? { htmlContent: html } : {}), ...(text || !html ? { textContent: text || ' ' } : {}),
       ...(attachment.length ? { attachment } : {}), ...(th.id ? { headers } : {})
     })

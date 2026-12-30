@@ -13,7 +13,7 @@
   var ratesP;
   function rates(){
     return ratesP=ratesP||getJSON('/api/rate').then(function(a){
-      var m={live:true,date:(a[0]||{}).exchangedate};a.forEach(function(x){m[x.cc]=x.rate});
+      var m={live:true,date:(/^\d\d\.\d\d\.\d{4}$/.exec((a[0]||{}).exchangedate)||['сьогодні'])[0]};a.forEach(function(x){if(x.rate>0)m[x.cc]=+x.rate});
       if(!m.EUR||!m.USD)throw 0;return m;
     }).catch(function(){var m={live:false};for(var k in FALL)m[k]=FALL[k];return m});
   }

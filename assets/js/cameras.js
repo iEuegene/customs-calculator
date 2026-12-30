@@ -31,7 +31,7 @@
       show(a,true);map.fitBounds([[la,lo]].concat(a.slice(0,5).map(function(c){return [c[0],c[1]]})),{padding:[30,30],maxZoom:14});
     },function(){o.textContent='Поруч зі мною';list.hidden=false;list.innerHTML='<li>Браузер не дав доступу до геолокації. Дозвольте його в налаштуваннях сайту або оберіть регіон.</li>'},{timeout:10000,maximumAge:60000});
   });
-  function load(d){D=d.items;var u=d.updated.split('-');T.$('#upd').textContent=u[2]+'.'+u[1]+'.'+u[0];add()}
+  function load(d){D=d.items.filter(function(c){return isFinite(c[0])&&isFinite(c[1])&&isFinite(c[2])}).map(function(c){return [+c[0],+c[1],+c[2]].concat(c.slice(3))});var u=d.updated.split('-');T.$('#upd').textContent=u[2]+'.'+u[1]+'.'+u[0];add()}
   T.json('/api/cameras').catch(function(){return T.json('/assets/data/cameras.json')}).then(load);
   var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(filter,250)});r.addEventListener('change',filter);
 })();

@@ -20,7 +20,7 @@ export function render(data) {
 }
 
 // Середні ціни за роками для таблиці під графіком.
-export const years = s => s.years.map(([y, ...v]) => `<tr><td>${y}${y === '2015' ? ', з червня' : y === s.last[0].slice(0, 4) && s.last[0].slice(5) < '12-25' ? ', досі' : ''}</td>${v.map(cell).join('')}</tr>`).join('');
+export const years = s => s.years.map(([y, ...v]) => `<tr><td>${esc(y)}${y === '2015' ? ', з червня' : y === s.last[0].slice(0, 4) && s.last[0].slice(5) < '12-25' ? ', досі' : ''}</td>${v.map(cell).join('')}</tr>`).join('');
 
 export async function onRequestGet(context) {
   // Без умовних заголовків: інакше статика відповість 304 і браузер покаже вчорашні ціни.
