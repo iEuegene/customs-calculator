@@ -30,6 +30,28 @@
     }).catch(function(){return {live:false,a95:74,a92:70,dt:86,lpg:54,networks:[]}});
   }
 
+  // Витрата людини з журналу заправок або з одного бака. Живе в cookie, яку ставить /api/my-fuel.
+  function mine(){
+    var m=/(?:^|; )my_fuel=(\d+(?:\.\d+)?)_(a95|a92|dt|lpg)_(log|tank)/.exec(document.cookie);
+    return m&&+m[1]>=2&&+m[1]<=30?{use:+m[1],fuel:m[2],src:m[3]}:null;
+  }
+  function setMine(o){
+    document.cookie='my_fuel='+(o?o.use+'_'+o.fuel+'_'+o.src+';max-age=31536000':';max-age=0')+';path=/;secure;samesite=lax';
+    fetch('/api/my-fuel',o?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:true}:{method:'DELETE',keepalive:true}).catch(function(){});
+  }
+  // Підставляє витрату в поле. Порядок: введене на сторінці, посилання "Поділитись", збережене, стандартне.
+  function auto(name){
+    var q=new URLSearchParams(location.search),el=$('#i-'+name),h=$('#mine'),d=$('#nomine'),def=toNum(el.defaultValue),many=!!$('[name=fuel]'),alien=q.has('fuel')||q.has(name),m=mine();
+    if(m&&many&&!alien)set('fuel',m.fuel);
+    return function(v){
+      m=mine();
+      var hit=!!m&&!alien&&!el.dataset.t&&(many?v.fuel===m.fuel:m.fuel==='a95'||m.fuel==='a92');
+      if(!el.dataset.t){var n=hit?m.use:def;if(v[name]!==n){v[name]=n;set(name,n)}}
+      if(h){h.hidden=!hit;if(hit)$('span',h).textContent=m.src==='log'?'Ваша витрата за журналом.':'Ваша збережена витрата.'}
+      if(d)d.hidden=hit;
+    };
+  }
+
   var last=null;
   function show(o){
     last=o;
@@ -64,6 +86,7 @@
     var f=$('#calc'),q=new URLSearchParams(location.search);
     q.forEach(function(v,k){
       var e=f.elements[k];if(!e)return;
+      if(!e.tagName&&!$$('[name="'+k+'"]',f).some(function(o){return o.value===v}))return;
       if(e.tagName==='SELECT'&&!$$('option',e).some(function(o){return o.value===v}))return;
       set(k,v);if(e.dataset)e.dataset.t='1';
     });
@@ -74,8 +97,8 @@
     run();return run;
   }
   function link(){
-    var f=$('#calc'),p=new URLSearchParams();
-    if(f)$$('input,select',f).forEach(function(e){
+    var f=$('#calc'),p=new URLSearchParams(last&&last.q||'');
+    if(f&&!String(p))$$('input,select',f).forEach(function(e){
       if(!e.name||e.closest('[hidden]'))return;
       if(e.type==='radio'){if(e.checked)p.set(e.name,e.value)}
       else if(e.type==='checkbox'){if(e.checked!==e.defaultChecked)p.set(e.name,e.checked?'1':'0')}
@@ -101,5 +124,5 @@
   if(mini&&sg&&window.IntersectionObserver)new IntersectionObserver(function(x){mini.classList.toggle('on',!x[0].isIntersecting)},{threshold:.15}).observe(sg);
   if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
 
-  window.T={$:$,$$:$$,fmt:fmt,uah:uah,esc:esc,toNum:toNum,json:getJSON,rates:rates,fuel:fuel,show:show,form:form,set:set,read:read};
+  window.T={$:$,$$:$$,fmt:fmt,uah:uah,esc:esc,toNum:toNum,json:getJSON,rates:rates,fuel:fuel,show:show,form:form,set:set,read:read,mine:mine,setMine:setMine,auto:auto};
 })();

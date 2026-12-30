@@ -1,6 +1,7 @@
 (function(){
-  var P={night:[2.16,7],day:[4.32,7],ac:[20,22],dc:[24,60]},F=null,prev=null;
+  var P={night:[2.16,7],day:[4.32,7],ac:[20,22],dc:[24,60]},F=null,prev=null,mine=T.auto('petrol');
   function calc(v){
+    mine(v);
     if(prev&&prev!==v.where){T.set('price',P[v.where][0]);T.set('kw',P[v.where][1]);v.price=P[v.where][0];v.kw=P[v.where][1]}
     prev=v.where;
     var loss=v.where==='dc'?1.06:1.12,need=v.bat*Math.max(0,Math.min(100,v.to)-v.from)/100,grid=need*loss,h=v.kw?grid/v.kw:0,c100=v.use*loss*v.price;

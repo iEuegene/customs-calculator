@@ -1,6 +1,7 @@
 (function(){
-  var D=null,F=null,prev=null;
+  var D=null,F=null,prev=null,mine=T.auto('use');
   function calc(v){
+    mine(v);
     if(F&&prev!==v.fuel&&(prev||!T.$('#i-price').dataset.t)){v.price=Math.round(F[v.fuel]*100)/100;T.set('price',v.price)}
     if(F)prev=v.fuel;
     if(!D)return;
