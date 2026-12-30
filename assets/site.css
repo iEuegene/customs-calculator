@@ -181,3 +181,28 @@ footer a{color:var(--muted)}
 @media(min-width:860px){.boards{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:22px}.rs.green{grid-column:2;grid-row:1/span 2}}
 @media(max-width:400px){.rs>div{padding:14px 12px 4px}.rs a{gap:10px}.rs .nm small{display:none}.rs .fg b{font-size:18px}}
 .home main{padding-bottom:46px}
+
+/* графік цін на пальне */
+.fc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 22px;max-width:46rem}
+.fc h2{font:800 clamp(20px,3.4vw,24px)/1.2 var(--head);margin:0 0 12px}
+.fc button{cursor:pointer;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;font:500 15px/1.2 var(--body)}
+.fc-r{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fc-r button{min-height:44px;padding:0 13px}
+.fc-r button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.fc-k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.fc-k button{display:grid;grid-template-columns:auto 1fr;gap:3px 7px;align-items:center;text-align:left;padding:9px 11px}
+.fc-k button[aria-pressed=false]{background:var(--bg);color:var(--muted)}
+.fc-k button[aria-pressed=false] i{opacity:.3}
+.fc-k i,.tip i{width:12px;height:12px;border-radius:3px;display:block}
+.fc-k b{grid-column:1/-1;font:700 21px/1.15 var(--head);font-variant-numeric:tabular-nums}
+.fc-k small{grid-column:1/-1;color:var(--muted);font-size:13px;white-space:nowrap}
+.fc-p{position:relative;touch-action:pan-y;min-height:250px}
+.fc-p svg{display:block}
+.fc-p text{font:12.5px var(--body);fill:var(--muted)}
+.fc-p path{fill:none;stroke-width:2;stroke-linejoin:round}
+.fc-p .gr{stroke:var(--line)}.fc-p .ev{stroke:var(--field);stroke-dasharray:4 4}
+.cr line{stroke:var(--field)}.cr circle{stroke:#fff;stroke-width:2}
+.tip{position:absolute;top:6px;background:var(--ink);color:#fff;border-radius:8px;padding:8px 11px;font-size:14px;line-height:1.5;pointer-events:none;min-width:128px}
+.tip span{display:flex;align-items:center;gap:7px}
+.tip em{font-style:normal;margin-left:auto;padding-left:12px;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.fc{padding:15px 13px}.fc-k{grid-template-columns:1fr 1fr}.fc-r{display:grid;grid-template-columns:repeat(5,auto)}.fc-r button{padding:0 4px;font-size:14px}}

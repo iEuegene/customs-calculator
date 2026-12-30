@@ -1,5 +1,7 @@
 // Вписує таблицю цін у HTML на сервері, щоб її бачили пошуковики й читачі без JS.
 // Якщо в KV порожньо або щось зламалось, віддаємо статичну сторінку: її заповнить assets/js/prices.js.
+import { getHistory } from './api/fuel-history.js';
+
 const KEYS = ['a96', 'a95', 'a92', 'dt', 'lpg'];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cell = x => `<td class="n">${x > 0 ? x.toFixed(2).replace('.', ',') : '–'}</td>`;
@@ -17,6 +19,9 @@ export function render(data) {
   };
 }
 
+// Середні ціни за роками для таблиці під графіком.
+export const years = s => s.years.map(([y, ...v]) => `<tr><td>${y}${y === '2015' ? ', з червня' : y === s.last[0].slice(0, 4) && s.last[0].slice(5) < '12-25' ? ', досі' : ''}</td>${v.map(cell).join('')}</tr>`).join('');
+
 export async function onRequestGet(context) {
   // Без умовних заголовків: інакше статика відповість 304 і браузер покаже вчорашні ціни.
   const headers = new Headers(context.request.headers);
@@ -24,7 +29,9 @@ export async function onRequestGet(context) {
   headers.delete('If-Modified-Since');
   const page = await context.next(new Request(context.request, { headers }));
   if (page.status !== 200) return page;
-  let out;
+  let out, hist = null;
+  try { hist = JSON.parse(await context.env.FUEL_KV.get('fuel-summary')); } catch (e) { /* графік намалює браузер */ }
+  context.waitUntil(getHistory(context.env).catch(() => {}));
   try {
     const data = JSON.parse(await context.env.FUEL_KV.get('fuel-prices'));
     if (!data || !data.updated || !data.networks.length) return page;
@@ -32,7 +39,11 @@ export async function onRequestGet(context) {
   } catch (e) {
     return page;
   }
-  const res = new HTMLRewriter()
+  const rw = new HTMLRewriter();
+  if (hist && hist.years) rw
+    .on('#years', { element(el) { el.removeAttribute('hidden'); } })
+    .on('#yrows', { element(el) { el.setInnerContent(years(hist), { html: true }); } });
+  const res = rw
     .on('#updated', { element(el) { el.setInnerContent(out.updated); } })
     .on('#rows', { element(el) { el.setInnerContent(out.rows, { html: true }); } })
     .transform(page);
