@@ -12,9 +12,22 @@
 /*.png
   Cache-Control: public, max-age=3600
 
-# Версія файлу є в адресі (?v=), тому можна кешувати надовго
+# Шрифти, карта і дані: версія в адресі (?v=) або файл не міняється, тому можна кешувати надовго
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Скрипти й стилі: у секунди викладки нова адреса може віддати старий файл, тому на рік їх не закріплюємо. Після 10 хвилин браузер звіряє ETag.
+/assets/js/*
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+
+/assets/app.js
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+
+/assets/site.css
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
 
 /assets/data/cameras.json
   ! Cache-Control
