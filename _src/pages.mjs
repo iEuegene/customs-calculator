@@ -1,4 +1,4 @@
-import fs from 'fs';
+import fs from 'fs';import vm from 'vm';
 import {icon,field,select,seg,tabs,check,date,two,table,faq,num} from './lib.mjs';
 const data=n=>JSON.parse(fs.readFileSync(new URL('../assets/data/'+n,import.meta.url)));
 const dist=data('dist.json'),cams=data('cameras.json');
@@ -37,6 +37,16 @@ const FIG={'rozmytnennia-avto':['…','за євро, НБУ','eur'],'rozmytnenn
  'vidstan-mizh-mistamy':[km('Київ','Львів')+' км','Київ – Львів'],'kamery-shvydkosti':[String(cams.items.length),'камер'],vinietky:['6990 Ft','Угорщина, 10 днів'],
  'shynnyi-kalkuliator':['±3%','межа заміни'],'indeksy-shyn':['615 кг','індекс 91'],'zariadka-akumuliatora':['12,65 В','повний заряд'],'myli-v-kilometry':['1,609 км','одна миля'],'mpg-v-litry':['8,4 л','це 28 mpg']};
 const board=(g,cls)=>`<section class="rs ${cls}"><div><h2>${g}</h2><ul>${pages.filter(p=>p.group===g).map(p=>{const [n,l,live]=FIG[p.slug];return `<li><a href="/${p.slug}">${icon(p.icon)}<span class="nm">${p.name}<small>${p.short}</small></span><span class="fg"><b${live?` data-live="${live}"`:''}>${n}</b><small>${l}</small></span></a></li>`}).join('')}</ul></div></section>`;
+
+// Розміри на заміну рахує той самий assets/js/tyre.js, що й у браузері: запускаємо його тут, щоб таблиця була в HTML без JS.
+const tyreRows=(aw,ah,ar)=>{
+  const els={},T={$:k=>els[k]=els[k]||{},fmt:num,show(){},form:f=>f({aw,ah,ar,bw:aw,bh:ah,br:ar})};
+  vm.runInNewContext(fs.readFileSync(new URL('../assets/js/tyre.js',import.meta.url),'utf8'),{T});
+  return els['#altrows'].innerHTML;
+};
+const SIZES=[[175,70,13],[185,65,14],[185,65,15],[195,65,15],[205,60,16],[215,65,16],[225,45,17],[225,65,17],[235,55,18]];
+// Для кожного розміру беремо чотири найближчі варіанти: сам розмір і різницю діаметра.
+const tyreAlts=([w,h,d])=>[...tyreRows(w,h,d).matchAll(/<b>([^<]+)<\/b><\/td><td class="n">[^<]*<\/td><td class="n">([^<]*)</g)].slice(0,4).map(m=>`${m[1]} (${m[2]})`);
 
 export const pages=[
 {slug:'',home:true,
@@ -281,8 +291,11 @@ ${faq([['Чи потрібна віньєтка в Болгарії для ук�
  h1:'Шинний калькулятор',lead:'Порівнює штатні шини з новими і підказує розміри, які підходять на заміну.',cap:'Різниця діаметра',mh:380,sign:'blue',js:['assets/js/tyre.js'],
  form:['a','b'].map((k,i)=>`<fieldset class="f"><legend>${i?'Нові':'Штатні'}</legend><div class="two" style="grid-template-columns:1fr 1fr 1fr">${[['w','Ширина',Array.from({length:19},(_,x)=>145+x*10),[205,225][i]],['h','Профіль',Array.from({length:12},(_,x)=>30+x*5),[55,45][i]],['r','Диск',Array.from({length:11},(_,x)=>12+x),[16,17][i]]].map(([n,l,o,d])=>`<div><label class="hint" style="margin:0 0 4px;display:block" for="i-${k+n}">${l}</label><select id="i-${k+n}" name="${k+n}">${o.map(v=>`<option value="${v}"${v===d?' selected':''}>${n==='r'?'R':''}${v}</option>`).join('')}</select></div>`).join('')}</div></fieldset>`).join('')+'<div class="ty" style="margin:0"><svg id="svg" viewBox="0 0 520 250" role="img" aria-label="Порівняння коліс"></svg></div>',
  under:'Різницю діаметра більшу за 3% краще не ставити: бреше спідометр, колесо може зачепити арку. Точний перелік розмірів є в інструкції до авто. Перед купівлею перевірте ще й <a href="/indeksy-shyn">індекси навантаження та швидкості</a>.',
- body:'<div class="txt" id="alt" style="padding-top:30px"><h2>Розміри на заміну</h2><p>Для штатних <b id="altfor">205/55 R16</b> найближчі за діаметром:</p><div class="tw"><table><thead><tr><th>Розмір</th><th class="n">Діаметр</th><th class="n">Різниця</th><th class="n">Кліренс</th></tr></thead><tbody id="altrows"></tbody></table></div></div>',
- text:`<h2>Що означає розмір шин 205/55 R16</h2>
+ body:'<div class="txt" id="alt" style="padding-top:30px"><h2>Розміри на заміну</h2><p>Для штатних <b id="altfor">205/55 R16</b> найближчі за діаметром:</p><div class="tw"><table><thead><tr><th>Розмір</th><th class="n">Діаметр</th><th class="n">Різниця</th><th class="n">Кліренс</th></tr></thead><tbody id="altrows">'+tyreRows(205,55,16)+'</tbody></table></div></div>',
+ text:`<h2>Чим замінити інші ходові розміри</h2>
+<p>У дужках різниця діаметра зі штатним колесом. Тут лише розміри з різницею до 1,5%, для свого розміру впишіть цифри у форму вище. Чи підходить ширина до вашого диска й арки, дивіться в інструкції до авто.</p>
+${table(['Штатний розмір','Найближчі за діаметром'],SIZES.map(x=>[`<b>${x[0]}/${x[1]} R${x[2]}</b>`,tyreAlts(x).join(', ')]))}
+<h2>Що означає розмір шин 205/55 R16</h2>
 <p>205 це ширина шини в міліметрах. 55 це висота боковини у відсотках від ширини, тобто 113 мм. R16 це діаметр диска в дюймах. Повний діаметр колеса: 16 × 25,4 + 2 × 113 ≈ 632 мм.</p>
 <h2>На що впливає різниця</h2>
 <p>Більше колесо проходить за оберт довший шлях, тож спідометр показує менше, ніж ви їдете. Кліренс росте на половину різниці діаметрів. Нижчий профіль краще тримає в повороті, але гірше переживає ями: на наших дорогах боковина менша за 90 мм означає більший ризик пробити шину і погнути диск.</p>
