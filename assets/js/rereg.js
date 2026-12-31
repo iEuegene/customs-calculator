@@ -19,7 +19,24 @@
     var at=Math.min(t,Math.max(today+DAY,t-14*DAY));
     return '<br>Автоцивілка діє до <b>'+ua(t)+'</b>, новий власник має за 15 днів повідомити страхову. <a href="'+ics(at,'Автоцивілка діє до '+ua(t),'Час оформити новий поліс.','os')+'" download="avtotsyvilka.ics" style="color:inherit">Нагадати в календарі</a>.';
   }
-  T.form(function(v){
+  // Ціну домовляють у доларах, а платежі рахуємо в гривнях за курсом НБУ. До відповіді сервера беремо запасний курс.
+  var R=null,FB={USD:45.1,EUR:48.15,UAH:1},SIGN={USD:'$',EUR:'€',UAH:'грн'},cur=null,back=null,qs=new URLSearchParams(location.search);
+  var rate=function(c){return c==='UAH'?1:R&&R[c]||FB[c]};
+  if(qs.has('price')&&!qs.has('pc'))T.set('pc','UAH'); // старі посилання були в гривнях
+  function money(v){
+    var c=v.pc,el=T.$('#i-price'),k;
+    // Перемкнули валюту: перераховуємо число, щоб ціна авто лишилась та сама. Назад повертаємо те, що ввела людина.
+    if(cur!==null&&cur!==c){
+      k=back&&back.c===c&&back.to===v.price&&back.tc===cur?back.v:Math.round(v.price*rate(cur)/rate(c));
+      back={c:cur,v:v.price,to:k,tc:c};v.price=k;el.value=k;
+    }
+    cur=c;el.nextElementSibling.textContent=SIGN[c];
+    var g=Math.round(v.price*rate(c)),h=T.$('#i-price-h');
+    h.textContent=c==='UAH'?(R&&v.price?'Це '+T.fmt(v.price/rate('USD'))+' $ за курсом НБУ.':'Ціна в гривнях.'):'Це '+T.uah(g)+(R&&R.live?' за курсом НБУ '+T.fmt(rate(c),2)+' на '+R.date+'.':' за орієнтовним курсом '+T.fmt(rate(c),2)+'.');
+    v.price=g;
+  }
+  var run=T.form(function(v){
+    money(v);
     var first=v.kind==='first',sd=ts(v.sd)||today,rd=ts(v.rd),yr=new Date(sd).getUTCFullYear(),nw=yr>=2027;
     var e=v.cert==='e',bl=e?0:BL;T.$('#f-first').hidden=!first;['#f-sale','#f-plates','#f-own','#f-os'].forEach(function(x){T.$(x).hidden=first});
     T.$('#l-sd').textContent=first?'Дата реєстрації':'Дата продажу';
@@ -49,4 +66,5 @@
     else note='З 2027 року продаж авто, яке у власності менше 183 днів, оподатковується за ставкою 23%. Вкажіть дату реєстрації, щоб перевірити своє.';
     T.show({cap:'Платить покупець',total:T.uah(buy),rows:rows,note:note+polis(v)});
   });
+  T.rates().then(function(r){R=r;run()});
 })();

@@ -33,7 +33,7 @@
     return o;
   }
   var ex={rd:Date.UTC(2026,9,1),sd:Y27,free:Date.UTC(2026,9,1)+184*DAY,base:0};
-  window.DAYS={html:function(){return '<div class="dy" id="dy"><svg id="ds" viewBox="0 0 440 176" role="img" aria-label="Шкала часу: дата реєстрації, 184 дні володіння і дата продажу. До межі податок 23%, після неї перший продаж без податку">'+svg(ex,axis(ex))+'</svg><div class="ac" aria-live="polite"><b id="dt">Податок 92 000 грн</b><p id="dd">Авто у власності 92 дні. Якщо почекати ще 92 дні, податку не буде.</p></div><button type="button" class="lk" id="dg">Поставити першу вигідну дату</button><p class="hint" id="dx">Це приклад. Впишіть свою дату реєстрації або тягніть синю мітку.</p></div>'}};
+  window.DAYS={html:function(){return '<div class="dy" id="dy"><svg id="ds" viewBox="0 0 440 176" role="img" aria-label="Шкала часу: дата реєстрації, 184 дні володіння і дата продажу. До межі податок 23%, після неї перший продаж без податку">'+svg(ex,axis(ex))+'</svg><div class="ac" aria-live="polite"><b id="dt">Податок 23%</b><p id="dd">Авто у власності 92 дні. Якщо почекати ще 92 дні, податку не буде.</p></div><button type="button" class="lk" id="dg">Поставити першу вигідну дату</button><p class="hint" id="dx">Це приклад. Впишіть свою дату реєстрації або тягніть синю мітку.</p></div>'}};
   if(typeof document==='undefined')return;
   var $=function(i){return document.getElementById(i)},el=$('ds');if(!el)return;
   var st=null,ax=null,drag=null,used=false;
