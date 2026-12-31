@@ -251,3 +251,5 @@ footer a{color:var(--muted)}
 @media(max-width:859px){.has-mini .notice{bottom:calc(72px + env(safe-area-inset-bottom))}}
 
 .sign .note a{color:inherit;text-decoration:underline}
+
+.txt h3{font:700 20px/1.25 var(--head);margin:26px 0 8px}
