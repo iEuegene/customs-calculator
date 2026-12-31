@@ -8,7 +8,9 @@
     RO:{n:'Румунія',c:'RON',s:'lei',e:{e:[20,27,43,68,228],6:[22,30,48,76,254],5:[26,35,55,87,292],3:[29,39,62,99,330]}},
     SI:{n:'Словенія',c:'EUR',s:'€',p:[[7,'7 днів',16],[30,'місяць',32],[365,'рік',117.5]]},
     BG:{n:'Болгарія',c:'EUR',s:'€',p:[[1,'1 день',5.3],[7,'7 днів',10],[30,'місяць',19.9],[365,'рік',64.5]]},
-    CH:{n:'Швейцарія',c:'CHF',s:'CHF',p:[[365,'рік',40]]}
+    CH:{n:'Швейцарія',c:'CHF',s:'CHF',p:[[365,'рік',40]]},
+    // Перебування понад 180 днів: перші 180 за 85 €, наступний період, навіть неповний, ще 180 €
+    MD:{n:'Молдова',c:'EUR',s:'€',p:[[180,'180 днів',85],[90,'90 днів',45],[30,'30 днів',16],[15,'15 днів',8],[7,'7 днів',4]],long:[[366,'понад 180 днів',265]]}
   },R=null;
   function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   var a=new Date();a.setDate(a.getDate()+7);var b=new Date(a);b.setDate(b.getDate()+7);
@@ -32,7 +34,7 @@
     var days=[];if(v.kind==='transit')days=n?[0,n]:[0];else for(var i=0;i<=n;i++)days.push(i);
     var sum=0,rows=[];
     Object.keys(V).forEach(function(k){
-      if(!v['c'+k])return;var o=V[k],r=best(days,o.y?(+p1[0]<=2026?o.y[2026]:o.y[2027]):o.p),u=r.c*(R[o.c]||0),g={};
+      if(!v['c'+k])return;var o=V[k],r=best(days,o.long&&days.length>180?o.long:o.y?(+p1[0]<=2026?o.y[2026]:o.y[2027]):o.p),u=r.c*(R[o.c]||0),g={};
       r.l.forEach(function(x){g[x]=(g[x]||0)+1});sum+=u;
       rows.push([o.n,T.uah(u),Object.keys(g).map(function(x){return (g[x]>1?g[x]+' × ':'')+x}).join(' + ')+', '+T.fmt(r.c,2)+' '+o.s]);
     });

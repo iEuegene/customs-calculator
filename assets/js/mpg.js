@@ -1,5 +1,5 @@
 (function(){
-  var F=null,U={psi:['PSI','бар',function(x){return x*.0689476}],gal:['галонів США','л',function(x){return x*3.785412}],f:['°F','°C',function(x){return (x-32)*5/9}],hp:['hp','кВт',function(x){return x*.7457}],lb:['фунтів','кг',function(x){return x*.453592}],lbft:['lb-ft','Н·м',function(x){return x*1.355818}]};
+  var F=null,U={psi:['PSI','бар',function(x){return x*.0689476}],atm:['PSI','атм',function(x){return x*.068046}],gal:['галонів США','л',function(x){return x*3.785412}],f:['°F','°C',function(x){return (x-32)*5/9}],hp:['hp','кВт',function(x){return x*.7457}],lb:['фунтів','кг',function(x){return x*.453592}],lbft:['lb-ft','Н·м',function(x){return x*1.355818}]};
   function calc(v){
     var k=v.gal==='uk'?282.481:235.215,o=v.v?k/v.v:NaN,l=v.dir==='ml'?o:v.v,rows=[];
     if(F&&isFinite(l))rows.push(['100 км коштують',T.uah(l*F[v.fuel]),'По '+T.fmt(F[v.fuel],2)+' грн за літр']);
