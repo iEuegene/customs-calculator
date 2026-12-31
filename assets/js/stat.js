@@ -30,11 +30,14 @@
   }
   if(f){f.addEventListener('input',used);f.addEventListener('change',used)}
 
-  // Повідомлення про аналітику, показуємо до натискання кнопки.
+  // Повідомлення про аналітику, показуємо один раз: до кнопки або поки людина не побачила його 5 секунд. На тестових адресах аналітики немає, тож і повідомлення не треба.
+  if(location.hostname!=='rozmytnennya.com.ua')return;
   var KEY='stat_notice';
+  function seen(){try{localStorage.setItem(KEY,'1')}catch(e){}}
   try{if(localStorage.getItem(KEY)||P==='/privacy')return}catch(e){return}
   var n=document.createElement('div');n.className='notice';n.setAttribute('role','region');n.setAttribute('aria-label','Повідомлення про аналітику');
   n.innerHTML='<p>Ми рахуємо відвідування сайту через Google Analytics. Те, що ви вводите в калькулятори, туди не потрапляє. <a href="/privacy#analityka">Докладніше</a></p><button type="button" class="btn">Зрозуміло</button>';
-  n.querySelector('button').addEventListener('click',function(){try{localStorage.setItem(KEY,'1')}catch(e){}n.remove()});
+  n.querySelector('button').addEventListener('click',function(){seen();n.remove()});
   document.body.appendChild(n);
+  setTimeout(function(){if(document.visibilityState==='visible')seen();else document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')seen()})},5000);
 })();
