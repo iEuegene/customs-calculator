@@ -1,10 +1,10 @@
 {
  "index": {
-  "h": "eddcf78ec8",
+  "h": "cad7056e09",
   "d": "2026-12-31"
  },
  "rozmytnennia-avto": {
-  "h": "d1ff337160",
+  "h": "7872ed09f3",
   "d": "2026-12-31"
  },
  "rozmytnennia-elektromobilia": {
@@ -60,7 +60,7 @@
   "d": "2026-12-30"
  },
  "pro-sait": {
-  "h": "4fc2635649",
+  "h": "bee064de6a",
   "d": "2026-12-31"
  },
  "terms": {
@@ -73,6 +73,10 @@
  },
  "kalkuliator-hbo": {
   "h": "1eb96bf8e1",
+  "d": "2026-12-31"
+ },
+ "rozmytnennia-mototsykla": {
+  "h": "a724aa055c",
   "d": "2026-12-31"
  }
 }
