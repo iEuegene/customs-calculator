@@ -8,13 +8,20 @@
   var n=new Date(),today=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()),y0=new URLSearchParams(location.search).get('ry');
   // Старі посилання "Поділитись" мали лише рік угоди.
   T.set('sd',iso(y0==='2027'&&n.getFullYear()<2027?Date.UTC(2027,0,1):today));
-  function ics(t){
+  function ics(t,sum,desc,id){
     var d=iso(t).replace(/-/g,''),e=iso(t+DAY).replace(/-/g,'');
-    return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//rozmytnennya.com.ua//UA','BEGIN:VEVENT','UID:183-'+d+'@rozmytnennya.com.ua','DTSTAMP:'+iso(today).replace(/-/g,'')+'T000000Z','DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:Авто можна продати без податку','DESCRIPTION:Минуло понад 183 дні від реєстрації. Перший продаж за рік без податку: https://rozmytnennya.com.ua/pereoformlennia-avto','END:VEVENT','END:VCALENDAR'].join('\r\n'));
+    return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//rozmytnennya.com.ua//UA','BEGIN:VEVENT','UID:'+(id||'183')+'-'+d+'@rozmytnennya.com.ua','DTSTAMP:'+iso(today).replace(/-/g,'')+'T000000Z','DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+(sum||'Авто можна продати без податку'),'DESCRIPTION:'+(desc||'Минуло понад 183 дні від реєстрації. Перший продаж за рік без податку: https://rozmytnennya.com.ua/pereoformlennia-avto'),'END:VEVENT','END:VCALENDAR'].join('\r\n'));
+  }
+  // Нагадування про кінець автоцивілки: за 14 днів, а якщо лишилось менше, то на завтра
+  function polis(v){
+    var t=ts(v.os);if(t===null)return '';
+    if(t<today)return '<br>Автоцивілка закінчилась <b>'+ua(t)+'</b>. Їздити можна лише з новим полісом.';
+    var at=Math.min(t,Math.max(today+DAY,t-14*DAY));
+    return '<br>Автоцивілка діє до <b>'+ua(t)+'</b>, новий власник має за 15 днів повідомити страхову. <a href="'+ics(at,'Автоцивілка діє до '+ua(t),'Час оформити новий поліс.','os')+'" download="avtotsyvilka.ics" style="color:inherit">Нагадати в календарі</a>.';
   }
   T.form(function(v){
     var first=v.kind==='first',sd=ts(v.sd)||today,rd=ts(v.rd),yr=new Date(sd).getUTCFullYear(),nw=yr>=2027;
-    var e=v.cert==='e',bl=e?0:BL;T.$('#f-first').hidden=!first;['#f-sale','#f-plates','#f-own'].forEach(function(x){T.$(x).hidden=first});
+    var e=v.cert==='e',bl=e?0:BL;T.$('#f-first').hidden=!first;['#f-sale','#f-plates','#f-own','#f-os'].forEach(function(x){T.$(x).hidden=first});
     T.$('#l-sd').textContent=first?'Дата реєстрації':'Дата продажу';
     if(first){
       var pm=PM[Math.min(2027,Math.max(2026,yr))],k=v.ev?0:v.price<=165*pm?.03:v.price<=290*pm?.04:.05,p=v.price*k;
@@ -38,6 +45,6 @@
     else if(free!==null&&v.sale==='1')note='Авто у власності '+days(own)+', правило 183 днів виконане.';
     else if(tax)note='Продавець після податку отримає '+T.uah(v.price-tax)+'.'+(nw&&rd===null&&v.sale==='2'?' Якщо авто у власності менше 183 днів, податок становитиме 23%.':'');
     else note='З 2027 року продаж авто, яке у власності менше 183 днів, оподатковується за ставкою 23%. Вкажіть дату реєстрації, щоб перевірити своє.';
-    T.show({cap:'Платить покупець',total:T.uah(buy),rows:rows,note:note});
+    T.show({cap:'Платить покупець',total:T.uah(buy),rows:rows,note:note+polis(v)});
   });
 })();
