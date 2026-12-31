@@ -288,3 +288,27 @@ footer a{color:var(--muted)}
 .sign .note a{color:inherit;text-decoration:underline}
 
 .txt h3{font:700 20px/1.25 var(--head);margin:26px 0 8px}
+
+/* боковина шини з маркуванням */
+.tm{margin:0 0 20px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+#tm{display:block;width:100%;aspect-ratio:440/236;background:var(--tint);border-radius:10px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#tm:active{cursor:grabbing}
+#tm text{font-family:var(--head);font-weight:800;text-anchor:middle;fill:#E6ECF5}
+#tm .dim text{fill:#6F7E99}
+#tm .hit{fill:transparent}
+#tm .ln{fill:none;stroke:#E6ECF5;stroke-linejoin:round;stroke-linecap:round}
+#tm [data-k]{cursor:pointer}
+#tm .on .hit{fill:rgba(255,255,255,.1)}
+#tm .on text{fill:var(--yellow)}#tm .on .ln{stroke:var(--yellow)}
+@media(hover:hover){#tm [data-k]:hover .hit{fill:rgba(255,255,255,.12)}#tm .on:hover .hit{fill:rgba(255,255,255,.16)}}
+.tm-p{display:grid;grid-template-columns:44px 1fr 44px;gap:10px;align-items:center;margin-top:12px;min-height:96px;text-align:center}
+.tm-p button{height:44px;border:1px solid var(--field);border-radius:8px;background:#fff;color:var(--blue-d);cursor:pointer;padding:0}
+.tm-p b{font:800 19px/1.25 var(--head)}
+.tm-p p{margin:3px 0 0;font-size:15px;line-height:1.4}
+#tf{display:block;margin:4px auto 0}
+#tf[hidden]{display:block!important;visibility:hidden}
+@media(max-width:480px){.tm-p{min-height:140px}}
+@media(max-width:359px){.tm-p{grid-template-columns:40px 1fr 40px;gap:6px;min-height:170px}}
+.fig{margin:0 0 18px;max-width:520px}
+.fig img{display:block;width:100%;height:auto;border-radius:10px}
+.fig figcaption{font-size:14px;color:var(--muted);margin-top:8px}

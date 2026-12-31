@@ -6,14 +6,15 @@
     var s=v.mark.toUpperCase().replace(/[КМРТНСУ]/g,function(c){return CY[c]});
     var z=s.match(/(\d{3})\s*\/\s*(\d{2})\s*Z?R\s*(\d{2})(C)?/),rest=z?s.slice(s.indexOf(z[0])+z[0].length):s;
     var m=rest.match(/(\d{2,3})(?:\s*\/\s*(\d{2,3}))?\s*\(?([J-NP-Y])\b/),li=m?+m[1]:0,kg=LI[li-60],sp=m?SI[m[3]]:0;
-    var rows=[],note='';
+    var rows=[],note='',made='';
     if(kg)rows.push(['Чотири шини разом',T.fmt(kg*4)+' кг','Індекс навантаження '+li+(m[2]?', для здвоєних коліс '+m[2]:'')]);
     if(sp)rows.push(['Швидкість до',sp+' км/год','Індекс '+m[3]]);
     if(z){rows.push(['Розмір',z[1]+' мм, R'+z[3],'Боковина '+T.fmt(z[1]*z[2]/100)+' мм, діаметр '+T.fmt(z[3]*25.4+2*z[1]*z[2]/100)+' мм'])}
     var d=v.dot.replace(/\D/g,'').slice(-4);
     if(d.length===4){var w=+d.slice(0,2),y=2000+ +d.slice(2),age=(new Date()-new Date(y,0,1+(w-1)*7))/315576e5;
       if(w<1||w>53||age<0)note+='Код DOT не схожий на дату: перші дві цифри це тиждень від 01 до 53. ';
-      else rows.push(['Вік шини',age<1?'до року':T.fmt(age,1)+' р.',w+' тиждень '+y+' року'+(age>6?', перевірте гуму на тріщини':'')])}
+      else{made=w+'-й тиждень '+y+' року';rows.push(['Вік шини',age<1?'до року':T.fmt(age,1)+' р.',w+' тиждень '+y+' року'+(age>6?', перевірте гуму на тріщини':'')])}}
+    if(window.MARK&&MARK.update)MARK.update({w:z?+z[1]:0,h:z?+z[2]:0,r:z?+z[3]:0,zr:z&&/ZR/.test(z[0])?'Z':'',c:z&&z[4]||'',li:m?m[1]+(m[2]?'/'+m[2]:''):'',si:sp?m[3]:'',kg:kg||0,kmh:sp,dot:d.length===4?d:'',age:made});
     if(kg&&v.axle){var need=LI.findIndex(function(x){return x*2>=v.axle});
       note+=kg*2>=v.axle?'Для осі '+T.fmt(v.axle)+' кг індексу вистачає, запас '+T.fmt(kg*2-v.axle)+' кг.':need<0?'Для такої осі потрібні вантажні шини.':'Для осі '+T.fmt(v.axle)+' кг індексу <b>не вистачає</b>. Потрібен щонайменше '+(60+need)+'.'}
     if(!kg)note='Не бачу індексів. Вони стоять одразу після розміру: число і літера, наприклад 91V.';
