@@ -34,7 +34,7 @@
   var KEY='stat_notice';
   try{if(localStorage.getItem(KEY)||P==='/privacy')return}catch(e){return}
   var n=document.createElement('div');n.className='notice';n.setAttribute('role','region');n.setAttribute('aria-label','Повідомлення про аналітику');
-  n.innerHTML='<p>Тепер відвідування рахує Google Analytics. Цифри з калькуляторів туди не передаються. <a href="/privacy#analityka">Докладніше</a></p><button type="button" class="btn">Зрозуміло</button>';
+  n.innerHTML='<p>Ми рахуємо відвідування сайту через Google Analytics. Те, що ви вводите в калькулятори, туди не потрапляє. <a href="/privacy#analityka">Докладніше</a></p><button type="button" class="btn">Зрозуміло</button>';
   n.querySelector('button').addEventListener('click',function(){try{localStorage.setItem(KEY,'1')}catch(e){}n.remove()});
   document.body.appendChild(n);
 })();
