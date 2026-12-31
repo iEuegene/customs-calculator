@@ -290,8 +290,16 @@ footer a{color:var(--muted)}
 .txt h3{font:700 20px/1.25 var(--head);margin:26px 0 8px}
 
 /* боковина шини з маркуванням */
-.tool:has(.tm) .sign dt{font-weight:700}.tool:has(.tm) .sign dt small{font-weight:400}
+.tool:has(#tm) .sign dt{font-weight:700}.tool:has(#tm) .sign dt small{font-weight:400}
 .tm{margin:0 0 20px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+#av,#as{display:block;width:100%;background:var(--tint);border-radius:10px}#av{aspect-ratio:440/240}#as{aspect-ratio:440/260}
+#av text,#as text{font-family:var(--head);font-weight:800;text-anchor:middle}
+.ar{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+.ar input{width:100%;height:44px;margin:0;accent-color:var(--blue);cursor:pointer}
+.ac{text-align:center;min-height:94px}.ac b{font:800 19px/1.25 var(--head)}.ac p{margin:3px 0 0;font-size:15px;line-height:1.4}
+.as{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 20px;max-width:560px}
+.tm-p small{display:block;font-size:14px;color:var(--muted)}.tm-p b{display:block}.tm-p button:disabled{opacity:.35;cursor:default}.as .tm-p{min-height:118px}
+@media(prefers-reduced-motion:no-preference){.h2{animation:h2 2.5s linear infinite}}@keyframes h2{from{transform:none;opacity:1}to{transform:translateY(-54px);opacity:0}}
 #tm{display:block;width:100%;aspect-ratio:440/236;background:var(--tint);border-radius:10px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #tm:active{cursor:grabbing}
 #tm text{font-family:var(--head);font-weight:800;text-anchor:middle;fill:#E6ECF5}
@@ -313,3 +321,4 @@ footer a{color:var(--muted)}
 .fig{margin:0 0 18px;max-width:520px}
 .fig img{display:block;width:100%;height:auto;border-radius:10px}
 .fig figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+@media(max-width:480px){.as{padding:14px}.as .tm-p{min-height:160px}}

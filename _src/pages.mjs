@@ -125,6 +125,11 @@ const wheelViews=`<div class="wz"><section class="wc"><div class="wh"><h2>Кол
 const MARK=(()=>{const window={};vm.runInNewContext(fs.readFileSync(new URL('../assets/js/mark.js',import.meta.url),'utf8'),{window});return window.MARK})();
 const tyreMark=`<div class="tm">${MARK.svg()}<div class="tm-p"><button type="button" id="tp" aria-label="Попередній напис">${icon('chevron-left')}</button><div aria-live="polite"><b id="tt">Ширина 205 мм</b><p id="td">Ширина шини від боковини до боковини.</p></div><button type="button" id="tn" aria-label="Наступний напис">${icon('chevron-right')}</button></div><button type="button" class="lk" id="tf">Вписати своє маркування</button></div>`;
 
+// Малюнки акумулятора: розріз над формою і підключення зарядного по кроках. Малює assets/js/akbview.js.
+const AKBV=(()=>{const window={};vm.runInNewContext(fs.readFileSync(new URL('../assets/js/akbview.js',import.meta.url),'utf8'),{window});return window.AKBV})();
+const akbView=`<div class="tm">${AKBV.view()}<div class="ar"><span id="al">11,7 В</span><input type="range" id="ar" min="11.7" max="12.9" step="0.01" value="12.2" aria-label="Напруга, В"><span id="ah2">12,9 В</span></div><div class="ac" aria-live="polite"><b id="at">Час заряджати</b><p id="ad">Сульфату більше, кислота ще рідша. Густина близько 1,180.</p></div></div>`;
+const akbSteps=`<div class="as">${seg('Де акумулятор','where',[['off','Знятий з авто'],['car','Стоїть в авто']],'off',{w:130})}${AKBV.scene()}<div class="tm-p"><button type="button" id="sp" aria-label="Попередній крок" disabled>${icon('chevron-left')}</button><div aria-live="polite"><small id="sn">Крок 1 з 8</small><b id="st">${AKBV.steps[0][4]}</b><p id="sd">${AKBV.steps[0][5]}</p></div><button type="button" id="sx" aria-label="Наступний крок">${icon('chevron-right')}</button></div></div>`;
+
 export const pages=[
 {slug:'',home:true,
  title:'Калькулятори для авто – розмитнення, пальне, шини, відстані, віньєтки',
@@ -542,8 +547,8 @@ ${faq([['Що означає XL на шинах?','Extra Load, посилена 
 {slug:'zariadka-akumuliatora',group:G3,icon:'battery-automotive',name:'Зарядка акумулятора',short:'Час, струм, що означає напруга',
  title:'Як і скільки заряджати акумулятор авто – калькулятор часу і струму',
  desc:'Введіть ємність і напругу з мультиметра: побачите відсоток заряду, скільки годин заряджати, яким струмом і до якої напруги. Окремо для звичайних, AGM і гелевих АКБ.',
- h1:'Як і скільки заряджати акумулятор авто',lead:'Поміряйте напругу мультиметром, і калькулятор підкаже, наскільки сів акумулятор, яким струмом і скільки годин його заряджати.',cap:'Заряджати приблизно',mh:430,sign:'blue',js:['assets/js/akb.js'],
- form:seg('Тип акумулятора','type',[['wet','Звичайний, кальцієвий'],['agm','AGM, EFB'],['gel','Гелевий']],'wet',{w:130,hint:'Тип написаний на етикетці. Якщо нічого особливого немає, це звичайний.'})
+ h1:'Як і скільки заряджати акумулятор авто',lead:'Поміряйте напругу мультиметром, і калькулятор підкаже, наскільки сів акумулятор, яким струмом і скільки годин його заряджати.',cap:'Заряджати приблизно',mh:430,sign:'blue',js:['assets/js/akbview.js','assets/js/akb.js'],
+ form:akbView+seg('Тип акумулятора','type',[['wet','Звичайний, кальцієвий'],['agm','AGM, EFB'],['gel','Гелевий']],'wet',{w:130,hint:'Тип написаний на етикетці. Якщо нічого особливого немає, це звичайний.'})
   +field('Ємність','ah','60',{unit:'А·год',mode:'numeric',hint:'Число з позначкою Ah або А·год на корпусі. У легкових авто найчастіше від 45 до 100.'})
   +seg('Що знаєте про заряд','how',[['volt','Напругу'],['pct','Відсоток']],'volt',{w:130})
   +field('Напруга у спокої','volt','12,2',{unit:'В',id:'f-volt',hint:'Двигун і зарядне вимкнені щонайменше 4 години.'})
@@ -551,6 +556,7 @@ ${faq([['Що означає XL на шинах?','Extra Load, посилена 
   +field('Струм зарядного','amp','6',{unit:'А',hint:'Орієнтир: десята частина ємності. Для 60 А·год це 6 А.'}),
  under:'Розрахунок орієнтовний: старий акумулятор бере менше, холодний заряджається довше. Останнє слово за інструкцією до акумулятора і зарядного.',
  text:`<h2>Як правильно заряджати акумулятор</h2>
+${akbSteps}
 <ol><li>Огляньте корпус. Якщо він тріснутий, здутий або акумулятор замерз, заряджати не можна: він може вибухнути. Заряджати замерзлий забороняє і ${src('frozen','виробник VARTA')}.</li>
 <li>Працюйте там, де є провітрювання, і без вогню поруч. Під час зарядки виділяється водень, і досить ${src('hse','малої іскри, щоб він спалахнув')}.</li>
 <li>Зарядне поки не вмикайте в розетку. Плюс чіпляйте на плюс, мінус на мінус. Якщо акумулятор в авто, мінус зарядного садять на кузов або точку з інструкції, особливо на машинах зі start-stop.</li>

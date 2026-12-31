@@ -8,12 +8,14 @@
     for(var i=1;i<V.length;i++)if(u<=V[i][0]){var a=V[i-1],b=V[i];return a[1]+(u-a[0])/(b[0]-a[0])*(b[1]-a[1])}
     return 100;
   }
+  function volt(p){for(var i=1;i<V.length;i++)if(p<=V[i][1]){var a=V[i-1],b=V[i];return a[0]+(p-a[1])/(b[1]-a[1])*(b[0]-a[0])}return V[4][0]}
   function hours(h){var m=Math.round(h*4)*15;return m<60?m+' хв':Math.floor(m/60)+' год'+(m%60?' '+m%60+' хв':'')}
   T.form(function(v){
     var k=K[v.type],byV=v.how==='volt';
     T.$('#f-volt').hidden=!byV;T.$('#f-pct').hidden=byV;
     if(prev!==null&&prev!==v.ah&&v.ah){var a=Math.max(1,Math.round(v.ah/10));T.set('amp',a,true);v.amp=T.toNum(T.$('#i-amp').value)}
     prev=v.ah;
+    if(window.AKBV&&AKBV.update){var ok=byV?v.volt>=5&&v.volt<13:v.pct<=100;AKBV.update({byV:byV,wet:v.type==='wet',u:byV?v.volt:ok?volt(v.pct)+k.d:null,p:ok?byV?soc(v.volt-k.d):v.pct:null})}
     if(!v.ah||!v.amp||(byV&&(v.volt<5||v.volt>16))||(!byV&&v.pct>100)){
       T.show({cap:'Перевірте дані',total:'–',rows:[],note:v.ah&&v.amp&&byV?'Калькулятор рахує 12-вольтові акумулятори, напруга має бути від 5 до 16 В.':'Потрібні ємність, заряд і струм.'});return}
     if(byV&&v.volt>=13){
