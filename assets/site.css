@@ -144,7 +144,7 @@ footer a{color:var(--muted)}
 .ty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px}
 .ty svg{width:100%;height:auto;display:block}
 @media(prefers-reduced-motion:no-preference){.sign .total{transition:opacity .12s}}
-@media print{.top,.all,footer,.mini,.txt,.sign .acts,.crumbs{display:none!important}body{background:#fff}.sign{color:#000;background:#fff;border:2px solid #000}.sign>div{border-color:#000}.sign dl>div{border-color:#999}.tool{display:block}}
+@media print{.notice,.top,.all,footer,.mini,.txt,.sign .acts,.crumbs{display:none!important}body{background:#fff}.sign{color:#000;background:#fff;border:2px solid #000}.sign>div{border-color:#000}.sign dl>div{border-color:#999}.tool{display:block}}
 .pin{box-shadow:0 1px 4px rgba(20,34,59,.4)}
 .far .pin{width:13px!important;height:13px!important;margin:-6px 0 0 -6px!important;border-width:3px;font-size:0;padding:0}
 .leaflet-container{font:15px/1.4 var(--body)}
@@ -242,3 +242,9 @@ footer a{color:var(--muted)}
 .more summary{cursor:pointer;padding:13px 0;font-weight:600;font-size:15px;color:var(--blue)}
 .more>.hint{margin:0 0 14px}.more .f:last-child{margin-bottom:12px}
 .mini b small{font:inherit}
+
+/* повідомлення про аналітику */
+.notice{position:fixed;left:16px;right:16px;bottom:16px;z-index:950;max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--field);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.45;box-shadow:0 6px 24px rgba(20,34,59,.18)}
+.notice p{margin:0}.notice .btn{min-height:44px;flex:none}
+@media(max-width:480px){.notice{font-size:14px;padding:10px 12px;gap:10px}.notice .btn{padding:0 14px}}
+@media(max-width:859px){.has-mini .notice{bottom:calc(72px + env(safe-area-inset-bottom))}}

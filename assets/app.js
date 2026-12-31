@@ -5,6 +5,8 @@
   function fmt(n,d){d=d||0;if(!isFinite(n))return '–';nf[d]=nf[d]||new Intl.NumberFormat('uk-UA',{minimumFractionDigits:0,maximumFractionDigits:d});return nf[d].format(n)}
   function uah(n,d){return fmt(n,d)+'\u00a0грн'}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  // Подія в GA4. Якщо stat.js заблоковано, сайт працює далі.
+  function track(n,p){if(window.track)window.track(n,p)}
   function toNum(s){return parseFloat(String(s).replace(/[\s\u00a0]/g,'').replace(',','.'))}
   function getJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 
@@ -109,11 +111,12 @@
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-act]');
     if(b){
-      if(b.dataset.act==='print')window.print();
+      if(b.dataset.act==='print'){track('save_pdf');window.print()}
       if(b.dataset.act==='share'&&last){
         var t=document.title.split(' | ')[0]+'\n'+last.cap+': '+$('.sign .total').textContent+'\n'+(last.rows||[]).map(function(r){return r[0]+': '+r[1]}).join('\n');
-        var u=link();
-        if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text:t,url:u}).catch(function(){});
+        var u=link(),native=navigator.share&&matchMedia('(pointer:coarse)').matches;
+        track('share',{method:native?'native':'copy',content_type:'calculator'});
+        if(native)navigator.share({text:t,url:u}).catch(function(){});
         else{var l=$('span',b),o='Поділитись';navigator.clipboard.writeText(t+'\n'+u).then(function(){l.textContent='Скопійовано'},function(){l.textContent='Не вдалось'}).then(function(){setTimeout(function(){l.textContent=o},1800)})}
       }
     }
@@ -124,5 +127,5 @@
   if(mini&&sg&&window.IntersectionObserver)new IntersectionObserver(function(x){mini.classList.toggle('on',!x[0].isIntersecting)},{threshold:.15}).observe(sg);
   if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
 
-  window.T={$:$,$$:$$,fmt:fmt,uah:uah,esc:esc,toNum:toNum,json:getJSON,rates:rates,fuel:fuel,show:show,form:form,set:set,read:read,mine:mine,setMine:setMine,auto:auto};
+  window.T={$:$,$$:$$,fmt:fmt,uah:uah,esc:esc,toNum:toNum,json:getJSON,rates:rates,fuel:fuel,show:show,form:form,set:set,read:read,track:track,mine:mine,setMine:setMine,auto:auto};
 })();

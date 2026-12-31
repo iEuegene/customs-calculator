@@ -93,7 +93,7 @@ var odd=x&&x.odd;
     if(!edit&&!bad)own().forEach(function(x){if(x.date===e.date&&x.odo>e.odo)bad='Пробіг менший, ніж у попередньому записі: '+T.fmt(x.odo)+' км. Якщо це давніша заправка, змініть дату.'});
     if(bad){$('#l-more').open=true;return fail(bad,o)}
     items=items.filter(function(x){return x.id!==e.id}).concat(e);
-    if(!edit){var n=items.length;count('log_first');if(n>=2)count('log_second');if(n>=5)count('log_fifth')}
+    if(!edit){var n=items.length;T.track('fuel_log_add');count('log_first');if(n>=2)count('log_second');if(n>=5)count('log_fifth')}
     blank();changed();
   }
 
@@ -112,7 +112,7 @@ var odd=x&&x.odd;
   $('#l-cancel').addEventListener('click',function(){blank();run()});
   $('#save').addEventListener('click',function(){
     var v=T.read($('#calc')),u=r1(v.litres/v.km*100);
-    T.setMine({use:u,fuel:v.fuel,src:'tank'});count('fuel_saved');run();
+    T.setMine({use:u,fuel:v.fuel,src:'tank'});count('fuel_saved');T.track('fuel_save');run();
     $('#save-h').textContent='Збережено '+T.fmt(u,1)+' л. Тепер її не треба вводити щоразу.';
   });
   $('#lg-rows').addEventListener('click',function(e){
