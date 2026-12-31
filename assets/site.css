@@ -335,3 +335,12 @@ footer a{color:var(--muted)}
 .ch .lim{flex:none;width:48px;height:48px;border:5px solid var(--red);border-radius:50%;font-size:16px}
 @media(max-width:480px){.dc{padding:14px}.dc .ac{min-height:116px}}
 @media print{.dc,.as{display:none}}
+
+/* шкала 183 днів */
+.dy{margin:0 0 14px;text-align:center}
+#ds{display:block;width:100%;aspect-ratio:440/176;background:var(--tint);border-radius:10px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+#ds text{font-family:var(--head);font-weight:700;text-anchor:middle}#ds .st{text-anchor:start}#ds .en{text-anchor:end}#ds .yr{font-weight:800;fill:var(--ink)}
+#ds .gr{cursor:grab}#ds:active .gr{cursor:grabbing}
+.dy .ac{margin-top:12px;min-height:72px}.dy .hint{margin:4px 0 0}
+#dg[hidden]{display:inline-block!important;visibility:hidden}
+@media(max-width:480px){.dy .ac{min-height:94px}}

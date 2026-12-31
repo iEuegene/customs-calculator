@@ -30,6 +30,8 @@
     }
     var bad=rd!==null&&rd>sd,own=rd===null||bad?null:Math.round((sd-rd)/DAY),free=rd===null?null:rd+184*DAY;
     var fast=nw&&!v.inh&&own!==null&&own<=183;
+    // Без дати реєстрації шкала показує приклад: авто зареєстрували 92 дні тому
+    if(window.DAYS&&DAYS.update){var r0=rd===null?sd-92*DAY:rd,b0=v.sale==='3'?.23:v.sale==='2'?.1:0,f0=r0+184*DAY,fs=nw&&!v.inh&&sd>=r0&&sd<f0;DAYS.update({rd:r0,sd:sd,free:f0,base:b0,inh:v.inh,bad:bad,fast:fs,price:v.price,tax:v.price*(fs?.23:b0),example:rd===null})}
     var pl=v.plates==='new'?350:0,buy=350+bl+pl,pit=fast||v.sale==='3'?.18:v.sale==='2'?.05:0,w=pit?.05:0,tax=v.price*(pit+w);
     var rows=[['Адміністративна послуга',T.uah(350)],['Бланк свідоцтва',T.uah(bl),e?'Електронне без бланка':'']];
     if(pl)rows.push(['Номерний знак',T.uah(350)]);

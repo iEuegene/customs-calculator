@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rozmytnennya-v13';
+const CACHE_NAME = 'rozmytnennya-v14';
 const APP_SHELL = [
   '/',
   '/favicon.svg',
