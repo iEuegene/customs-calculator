@@ -10,7 +10,8 @@
     var ex=(ev?v.battery:base*v.volume/1000*k)*eur;           // акциз завжди в євро
     var duty=ev||v.origin==='eu'?0:cost*.1,vat=(cost+duty+ex)*.2;
     var pm=PM[y]||PM[2027],p=ev?0:cost*(cost<=165*pm?.03:cost<=290*pm?.04:.05);
-    return {cost:cost,k:k,base:base,ex:ex,duty:duty,vat:vat,pen:p,rate:ev?0:p/cost,sum:duty+ex+vat+p};
+    return {cost:cost,k:k,base:base,ex:ex,duty:duty,vat:vat,pen:p,rate:ev?0:p/cost,sum:duty+ex+vat+p,
+      dep:!ev&&v.origin==='eu'?cost*.12:0}; // мито 10% і ПДВ на нього: за вживане авто з EUR.1 платять одразу, повертають після перевірки (ст. 281 МКУ)
   }
   // --- Зворотний розрахунок: найбільша ціна авто, з якою всі витрати вкладаються в бюджет
   var SG={EUR:'€',USD:'$',PLN:'zł'};
@@ -41,6 +42,7 @@
     var note='';
     if(!ev&&y===now){var n=fit(v,now+1),d=n?r.price-n.price:0;if(Math.abs(d)>=1)note='Якщо оформити у '+(now+1)+' році, на авто лишиться на <b>'+m(Math.abs(d))+(d>0?' менше':' більше')+'</b>.<br>'}
     if(v.bud-r.all>v.bud*.004)note+='Ще '+m(v.bud-r.all)+' лишається: дорожче авто потрапляє під вищу ставку пенсійного збору і вже не вкладається.<br>';
+    if(r.dep)note+='Спершу на митниці знадобиться ще <b>'+m(r.dep/q)+'</b>: мито 10% за вживане авто з ЄС <a href="#eur1">повертають після перевірки EUR.1</a>.<br>';
     if(!v.ship&&!v.etc)note+='Доставку й брокера не враховано, впишіть їх у форму.<br>';
     var rows=[['Мито',m(r.duty/q),r.duty?'10%':'0%'],['Акциз',m(r.ex/q),ev?T.fmt(v.battery,1)+' кВт·год × 1 €':r.base+' € × '+T.fmt(v.volume/1000,2)+' л × '+r.k],['ПДВ',m(r.vat/q),'20%'],['Пенсійний збір',m(r.pen/q),ev?'Електромобілі звільнені':T.fmt(r.rate*100)+'% при реєстрації']];
     if(v.ship+v.etc)rows.push(['Доставка, брокер та інше',m(v.ship+v.etc)]);
@@ -63,13 +65,16 @@
       if(Math.abs(n)>=1)note='Якщо оформити у '+(now+1)+' році, вийде на <b>'+T.uah(Math.abs(n))+(n>0?' дорожче':' дешевше')+'</b>.';
     }
     note+=(note?'<br>':'')+rateNote(v);
-    T.show({cap:'Усі платежі',total:T.uah(r.sum),note:note,rows:[
-      ['Мито',T.uah(r.duty),r.duty?(sh?'10% від ціни й доставки':'10% від ціни'):'0%'],
+    if(r.dep)note='За вживане авто з ЄС мито 10% спершу платять, а після підтвердження EUR.1 <a href="#eur1">повертають</a>. Це <b>'+T.uah(r.dep)+'</b> разом із ПДВ на мито.<br>'+note;
+    var rows=[
+      ['Мито',T.uah(r.duty),r.duty?(sh?'10% від ціни й доставки':'10% від ціни'):r.dep?'0% після перевірки EUR.1':'0%'],
       ['Акциз',T.uah(r.ex),ev?T.fmt(v.battery,1)+' кВт·год × 1 €':r.base+' € × '+T.fmt(v.volume/1000,2)+' л × '+r.k],
       ['ПДВ',T.uah(r.vat),sh?'20% від ціни, доставки, мита й акцизу':'20% від ціни, мита й акцизу'],
       ['Пенсійний збір',T.uah(r.pen),ev?'Електромобілі звільнені':T.fmt(r.rate*100)+'% при реєстрації'],
       [sh?'Авто з доставкою й платежами':'Авто з платежами',T.uah(r.cost+r.sum)]
-    ]});
+    ];
+    if(r.dep)rows.push(['Спершу на митниці',T.uah(r.sum-r.pen+r.dep),'З митом 10%, до перевірки EUR.1']);
+    T.show({cap:'Усі платежі',total:T.uah(r.sum),note:note,rows:rows});
   }
   var run=T.form(calc);
   T.rates().then(function(m){R=m;run()});

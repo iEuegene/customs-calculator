@@ -249,3 +249,5 @@ footer a{color:var(--muted)}
 .notice p{margin:0}.notice .btn{min-height:44px;flex:none}
 @media(max-width:480px){.notice{font-size:14px;padding:10px 12px;gap:10px}.notice .btn{padding:0 14px}}
 @media(max-width:859px){.has-mini .notice{bottom:calc(72px + env(safe-area-inset-bottom))}}
+
+.sign .note a{color:inherit;text-decoration:underline}
