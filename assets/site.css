@@ -290,6 +290,7 @@ footer a{color:var(--muted)}
 .txt h3{font:700 20px/1.25 var(--head);margin:26px 0 8px}
 
 /* боковина шини з маркуванням */
+.tool:has(.tm) .sign dt{font-weight:700}.tool:has(.tm) .sign dt small{font-weight:400}
 .tm{margin:0 0 20px;padding:0 0 14px;border-bottom:1px solid var(--line)}
 #tm{display:block;width:100%;aspect-ratio:440/236;background:var(--tint);border-radius:10px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #tm:active{cursor:grabbing}
