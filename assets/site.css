@@ -322,3 +322,16 @@ footer a{color:var(--muted)}
 .fig img{display:block;width:100%;height:auto;border-radius:10px}
 .fig figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 @media(max-width:480px){.as{padding:14px}.as .tm-p{min-height:160px}}
+
+/* манометр і спідометр */
+.dc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 20px;max-width:440px}
+.dl{display:block;width:100%;max-width:360px;margin:0 auto 10px;aspect-ratio:340/336;cursor:pointer;user-select:none;-webkit-user-select:none}
+.dl text{font-family:var(--head);font-weight:800;text-anchor:middle;pointer-events:none}
+.nd{cursor:grab;touch-action:none}.nd:active{cursor:grabbing}
+.dc label{display:block;font-weight:600;font-size:15px;margin:0 0 5px}
+.dc .hint{margin:14px 0 8px}
+.ch{display:flex;gap:8px}
+.ch button{flex:1;min-width:0;height:46px;border:1px solid var(--field);border-radius:8px;background:#fff;color:var(--ink);font:700 17px/1 var(--head);cursor:pointer;padding:2px 0 0}
+.ch .lim{flex:none;width:48px;height:48px;border:5px solid var(--red);border-radius:50%;font-size:16px}
+@media(max-width:480px){.dc{padding:14px}.dc .ac{min-height:116px}}
+@media print{.dc,.as{display:none}}
