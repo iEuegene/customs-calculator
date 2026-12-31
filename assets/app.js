@@ -127,5 +127,6 @@
   if(mini&&sg&&window.IntersectionObserver)new IntersectionObserver(function(x){mini.classList.toggle('on',!x[0].isIntersecting)},{threshold:.15}).observe(sg);
   if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
 
+  var yr=$('#yr');if(yr)yr.textContent=new Date().getFullYear(); // рік у футері
   window.T={$:$,$$:$$,fmt:fmt,uah:uah,esc:esc,toNum:toNum,json:getJSON,rates:rates,fuel:fuel,show:show,form:form,set:set,read:read,track:track,mine:mine,setMine:setMine,auto:auto};
 })();

@@ -62,7 +62,7 @@ ${p.body||''}
 </div>
 ${p.home?'':`<section class="all" style="${p.noindex?'margin-top:20px':''}"><div class="wrap"><h2>Усі інструменти для водія</h2>${list(p)}</div></section>`}
 </main>
-<footer><div class="wrap"><span>© 2026 Розмитнення.calc</span><a href="/pro-sait">Про сайт і джерела даних</a><a href="/terms">Умови використання</a><a href="/privacy">Політика конфіденційності</a><a href="mailto:info@rozmytnennya.com.ua">info@rozmytnennya.com.ua</a></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">${TODAY.slice(0,4)}</span> Розмитнення.calc</span><a href="/pro-sait">Про сайт і джерела даних</a><a href="/terms">Умови використання</a><a href="/privacy">Політика конфіденційності</a><a href="mailto:info@rozmytnennya.com.ua">info@rozmytnennya.com.ua</a></div></footer>
 ${mini?`<a class="mini${p.sign==='go'?' go':''}" href="#result"><span></span><b></b></a>`:''}
 <script src="${v('assets/js/stat.js')}"></script><script src="${v('assets/app.js')}"></script>${(p.js||[]).map(j=>`<script src="${j.includes('leaflet')?'/'+j:v(j)}"></script>`).join('')}
 </body>
