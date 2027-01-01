@@ -12,6 +12,7 @@ User-agent: Applebot-Extended
 User-agent: MistralAI-User
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /cdn-cgi/l/
 
 # Збирачі даних, від яких немає ні переходів, ні згадок.
 User-agent: CCBot
