@@ -1,5 +1,5 @@
 (function(){
-  var R=null,PM={2026:3328,2027:3691};
+  var R=null,PM={2026:3328,2027:3691},PL=2027; // PL: останній рік, для якого відомий прожитковий мінімум
   // Роки розмитнення: поточний і наступний
   var now=new Date().getFullYear(),s=T.$('#i-cy');
   s.innerHTML=[now,now+1].map(function(y){return '<option>'+y+'</option>'}).join('');
@@ -9,7 +9,7 @@
     var base=f==='diesel'?(v.volume<=3500?75:150):(v.volume<=3000?50:100);
     var ex=(ev?v.battery:base*v.volume/1000*k)*eur;           // акциз завжди в євро
     var duty=ev||v.origin==='eu'?0:cost*.1,vat=(cost+duty+ex)*.2;
-    var pm=PM[y]||PM[2027],p=ev?0:cost*(cost<=165*pm?.03:cost<=290*pm?.04:.05);
+    var pm=PM[y]||PM[PL],p=ev?0:cost*(cost<=165*pm?.03:cost<=290*pm?.04:.05);
     return {cost:cost,k:k,base:base,ex:ex,duty:duty,vat:vat,pen:p,rate:ev?0:p/cost,sum:duty+ex+vat+p,
       dep:!ev&&v.origin==='eu'?cost*.12:0}; // мито 10% і ПДВ на нього: за вживане авто з EUR.1 платять одразу, повертають після перевірки (ст. 281 МКУ)
   }
@@ -25,6 +25,8 @@
     return spend(v,y,Math.floor(lo+1e-6));
   }
   function rateNote(v){return (R.live?'Курс НБУ на '+R.date:'Курс НБУ зараз недоступний, взято приблизний')+': '+(v.cur==='EUR'?'':T.fmt(R[v.cur],2)+' грн за '+v.cur+', ')+T.fmt(R.EUR,2)+' грн за EUR.'}
+  // Пороги пенсійного збору на рік y ще не відомі: кажемо, що рахуємо за старими
+  function penNote(y){return y>PL?'Порогів пенсійного збору на '+y+' рік ще немає, для нього взято пороги '+PL+'-го.<br>':''}
   function grid(v,y){
     var E=[['Бензин 1.6','petrol',1600],['Бензин 2.0','petrol',2000],['Дизель 2.0','diesel',2000],['Дизель 3.0','diesel',3000]],Y=[3,5,8,12].map(function(a){return y-a});
     function cell(o){var r=fit(mix(v,o),y);return r&&r.price>=100?T.fmt(Math.floor(r.price/10)*10):'–'}
@@ -40,7 +42,8 @@
     if(v.bud)grid(v,y);else T.$('#bt').hidden=true;
     if(!r){T.show({cap:'Бюджету не вистачить',total:'–',rows:[],note:v.bud?'Самі платежі й витрати за таке авто більші за '+m(v.bud)+'. Спробуйте менший двигун або новіший рік.':'Впишіть суму, яку готові витратити на все.'});return}
     var note='';
-    if(!ev&&y===now){var n=fit(v,now+1),d=n?r.price-n.price:0;if(Math.abs(d)>=1)note='Якщо оформити у '+(now+1)+' році, на авто лишиться на <b>'+m(Math.abs(d))+(d>0?' менше':' більше')+'</b>.<br>'}
+    if(!ev&&y===now){var n=fit(v,now+1),d=n?r.price-n.price:0;if(Math.abs(d)>=1)note='Якщо оформити у '+(now+1)+' році, на авто лишиться на <b>'+m(Math.abs(d))+(d>0?' менше':' більше')+'</b>.<br>'+penNote(now+1)}
+    if(!ev)note+=penNote(y);
     if(v.bud-r.all>v.bud*.004)note+='Ще '+m(v.bud-r.all)+' лишається: дорожче авто потрапляє під вищу ставку пенсійного збору і вже не вкладається.<br>';
     if(r.dep)note+='Спершу на митниці знадобиться ще <b>'+m(r.dep/q)+'</b>: мито 10% за вживане авто з ЄС <a href="#eur1">повертають після перевірки EUR.1</a>.<br>';
     if(!v.ship&&!v.etc)note+='Доставку й брокера не враховано, впишіть їх у форму.<br>';
@@ -62,9 +65,10 @@
     var w=mix(v,{cost:v.cost+v.ship}),r=pay(w,y),note='',sh=v.ship>0; // доставка входить у митну вартість
     if(!ev&&y===now){
       var n=pay(w,now+1).sum-r.sum;
-      if(Math.abs(n)>=1)note='Якщо оформити у '+(now+1)+' році, вийде на <b>'+T.uah(Math.abs(n))+(n>0?' дорожче':' дешевше')+'</b>.';
+      if(Math.abs(n)>=1)note='Якщо оформити у '+(now+1)+' році, вийде на <b>'+T.uah(Math.abs(n))+(n>0?' дорожче':' дешевше')+'</b>.<br>'+penNote(now+1);
     }
-    note+=(note?'<br>':'')+rateNote(v);
+    if(!ev)note+=penNote(y);
+    note+=rateNote(v);
     if(r.dep)note='За вживане авто з ЄС мито 10% спершу платять, а після підтвердження EUR.1 <a href="#eur1">повертають</a>. Це <b>'+T.uah(r.dep)+'</b> разом із ПДВ на мито.<br>'+note;
     var rows=[
       ['Мито',T.uah(r.duty),r.duty?(sh?'10% від ціни й доставки':'10% від ціни'):r.dep?'0% після перевірки EUR.1':'0%'],

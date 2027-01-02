@@ -7,6 +7,8 @@
     T.$('#rows').innerHTML=(t?'':'<tr class="hit"><td>Середня по мережах</td>'+K.map(function(x){return c(A[x])}).join('')+'</tr>')+r.map(function(n){return '<tr><td>'+T.esc(n.name)+'</td>'+K.map(function(x){return c(n[x])}).join('')+'</tr>'}).join('')+(r.length?'':'<tr><td colspan="6">Такої мережі в переліку немає. Спробуйте коротшу назву.</td></tr>');
   }
   T.fuel().then(function(f){
+    // Сервер уже вписав таблицю (functions/palyvo.js): збій API не привід її стирати
+    if(!f.live&&T.$('#rows tr.hit'))return;
     if(!f.live){T.$('#updated').textContent='Не вдалося отримати ціни. Оновіть сторінку за кілька хвилин.';T.$('#rows').innerHTML='';return}
     D=f.networks;A=f;var v=D.map(function(n){return n.a96}).filter(Boolean);A.a96=v.reduce(function(a,b){return a+b},0)/v.length;
     function u(k){return A[k].toFixed(2).replace('.',',')+' грн'}
